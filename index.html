@@ -1,0 +1,1958 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumple Masi</title>
+<meta name="description" content="Homenaje al más chad de todo Negrochea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: una columna de carteles sobre fondo azul y oro (la camiseta de Boca); cada nivel es una pantalla */
+:root {
+  --azul: #0b3a8c;
+  --azul2: #072a66;
+  --oro: #ffc61a;
+  --celeste: #74c8f2;
+  --paper: #fffdf4;
+  --ink: #0d1530;
+  --muted: #4b5a80;
+  --rojo: #d61f2c;
+  --lime: #b6f03c;
+  --night: #0d1326;
+  --silver: #d9dde8;
+  --wood: #c98b52;
+  --f: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rosa: #ff7eb9;
+  --rosa2: #ffd1e8;
+  --lila: #c9a7ff;
+  --uva: #5a2a4a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--azul); }
+html, body { margin: 0; }
+img { max-width: 100%; }
+body {
+  background-color: var(--azul);
+  background-image:
+    linear-gradient(transparent 40%, var(--oro) 40% 56%, transparent 56%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 18px, transparent 18px 36px);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--f);
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 80px;
+  overflow-x: hidden;
+}
+.wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+
+/* Garabatos de fondo */
+.deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.deco span { position: absolute; }
+.d1 { width: 130px; height: 130px; border-radius: 50%; border: 12px dotted var(--celeste); top: 5%; left: -40px; animation: spin 20s linear infinite; }
+.d2 { width: 90px; height: 90px; background: var(--oro); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); right: 4%; top: 12%; animation: spin 9s linear infinite; }
+.d3 { width: 200px; height: 60px; background: linear-gradient(var(--celeste) 33%, #fff 33% 66%, var(--celeste) 66%); border: 3px solid var(--ink); left: -40px; bottom: 14%; transform: rotate(-18deg); }
+.d4 { font-size: 90px; line-height: 1; color: var(--paper); right: 3%; bottom: 5%; animation: wob 3s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes wob { 50% { transform: rotate(14deg) scale(1.1); } }
+
+/* HUD */
+.hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 800; font-size: 14px; letter-spacing: .03em; }
+.pill { background: var(--oro); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 14px; }
+/* Pantallita de carga */
+.carga { position: fixed; inset: 0; z-index: 96; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; color: var(--paper); background: var(--azul); background-image: linear-gradient(transparent 40%, var(--oro) 40% 56%, transparent 56%); animation: cargaIn .2s ease-out; }
+@keyframes cargaIn { from { opacity: 0; } }
+.carga p { margin: 0; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: clamp(18px, 5vw, 24px); box-shadow: 4px 4px 0 var(--ink); }
+.carga-cara { width: 110px; height: 110px; border: 4px solid var(--ink); border-radius: 50%; background: #fff url("fotos/masi-llamada.png") 50% 30% / 150% auto no-repeat; animation: spin 1.6s linear infinite; }
+.carga-puntos { display: flex; gap: 8px; }
+.carga-puntos span { width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); animation: salto .9s ease-in-out infinite; }
+.carga-puntos span:nth-child(2) { animation-delay: .15s; }
+.carga-puntos span:nth-child(3) { animation-delay: .3s; }
+@keyframes salto { 50% { transform: translateY(-10px); } }
+
+/* Kukómetro */
+.kukometro { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 3px solid var(--rosa); border-radius: 18px; background: #fff; box-shadow: 5px 5px 0 var(--lila); }
+.kuko-head { font-weight: 800; letter-spacing: .06em; color: var(--rosa); }
+.kuko-bar { height: 22px; overflow: hidden; border: 3px solid var(--uva); border-radius: 999px; background: var(--rosa2); }
+.kuko-bar span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(-45deg, var(--rosa) 0 10px, #ff9fcb 10px 20px); transition: width 1.6s ease-out; }
+.kuko-num { margin: 0; font-size: 17px; }
+.kuko-num b { font-size: 26px; color: #ff4f9a; }
+.kuko-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+
+/* Final kawaii */
+body.kawaii-bg { background-color: var(--rosa2); background-image: linear-gradient(transparent 40%, #fff 40% 56%, transparent 56%), radial-gradient(#fff 3px, transparent 4px); background-size: auto, 28px 28px; }
+body.kawaii-bg .deco { display: none; }
+.screen.kawaii { color: var(--uva); border-color: var(--rosa); box-shadow: 8px 8px 0 var(--lila); background: radial-gradient(var(--rosa2) 2px, transparent 3px) 0 0 / 22px 22px, linear-gradient(#fff6fb, #ffe6f3); }
+.kawaii .eyebrow { color: var(--rosa); }
+.kawaii h1 { color: var(--rosa); text-shadow: 3px 3px 0 #fff, 6px 6px 0 var(--lila); }
+.kawaii .corazon { display: inline-block; color: #ff4f9a; animation: latido 1s ease-in-out infinite; }
+@keyframes latido { 50% { transform: scale(1.25); } }
+.kao { align-self: flex-start; font-weight: 800; font-size: 18px; color: #fff; background: var(--lila); border: 3px solid var(--uva); border-radius: 999px; padding: 4px 14px; }
+.kawaii .sticker { background: var(--rosa2); color: var(--uva); border-color: var(--rosa); box-shadow: 4px 4px 0 var(--lila); }
+.kawaii .polaroid { border-color: var(--rosa); box-shadow: 6px 6px 0 var(--lila); }
+.kawaii .polaroid img { border-color: var(--rosa); }
+.kawaii .final-msg { background: #fff; border: 3px dashed var(--rosa); border-radius: 18px; padding: 14px 16px; }
+.kawaii .btn { background: var(--rosa); color: #fff; border-color: var(--uva); box-shadow: 4px 4px 0 var(--uva); }
+#lluvia { position: fixed; inset: 0; z-index: 87; overflow: hidden; pointer-events: none; }
+.gota { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; }
+.gota-cara { display: block; width: 100%; aspect-ratio: 1; border: 3px solid var(--rosa); border-radius: 50%; background: #fff url("fotos/masi-brujer.png") 57% 34% / 216% auto no-repeat; box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(90, 42, 74, .25); }
+.gota b { margin-top: -10px; padding: 1px 8px; border: 2px solid var(--rosa); border-radius: 999px; background: #fff; color: #ff4f9a; font-size: 13px; white-space: nowrap; }
+.gota.adorno { font-size: 30px; line-height: 1; }
+.gota.chad .gota-cara { border-color: var(--oro); background: #fff url("fotos/chadberto.jpg") 50% 22% / 150% auto no-repeat; }
+.gota.chad b { border-color: var(--oro); color: var(--azul); font-size: 15px; }
+#ficha-img { cursor: pointer; }
+#ficha-img.hit { animation: lift .15s; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.navb { font: 800 12px var(--f); letter-spacing: .03em; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.navb:hover { background: var(--oro); }
+.sound { font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 14px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+/* Pantallas */
+.screen { background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--oro); padding: 26px 20px; display: flex; flex-direction: column; gap: 18px; }
+.screen.dark { background: var(--night); color: var(--paper); border-color: var(--oro); box-shadow: 8px 8px 0 var(--celeste); }
+.eyebrow { font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--azul); }
+.dark .eyebrow { color: var(--oro); }
+h1, h2 { font-weight: 800; margin: 0; text-wrap: balance; line-height: 1; }
+h1 { font-size: clamp(46px, 14vw, 78px); }
+h2 { font-size: clamp(25px, 7vw, 34px); }
+p { margin: 0; }
+.lead { font-size: 18px; max-width: 60ch; }
+.small { font-size: 14px; color: var(--muted); }
+.dark .small { color: var(--silver); }
+.sticker { align-self: flex-start; font-weight: 800; font-size: clamp(21px, 6vw, 28px); line-height: 1.12; background: var(--oro); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: 8px 16px 10px; box-shadow: 4px 4px 0 var(--ink); text-wrap: balance; transform: rotate(-2deg); animation: wobble 2.4s ease-in-out infinite; }
+.sticker.celeste { background: var(--celeste); }
+.sticker.rojo { background: var(--rojo); color: var(--paper); }
+.sticker.azul { background: var(--azul); color: var(--oro); }
+.sticker.huge { font-size: clamp(44px, 14vw, 72px); background: var(--azul); color: var(--oro); padding: 4px 22px 10px; }
+@keyframes wobble { 50% { transform: rotate(1.5deg) scale(1.02); } }
+
+.btn { font-family: var(--f); font-weight: 800; font-size: 19px; letter-spacing: .02em; color: var(--paper); background: var(--azul); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 12px 22px 14px; cursor: pointer; transition: transform .08s, box-shadow .08s, background .2s; align-self: flex-start; }
+.btn:hover { background: var(--oro); color: var(--ink); transform: translate(-1px, -1px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.alt { background: var(--paper); color: var(--ink); }
+.btn.oro { background: var(--oro); color: var(--ink); }
+.dark .btn { border-color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+.ph { display: grid; place-items: center; text-align: center; padding: 16px; background: repeating-linear-gradient(45deg, var(--celeste), var(--celeste) 14px, var(--paper) 14px, var(--paper) 28px); color: var(--ink); font-weight: 800; font-size: 15px; }
+
+/* Inicio */
+.aka { font-size: 18px; font-weight: 700; }
+.aka b { display: inline-block; background: var(--celeste); border: 2px solid var(--ink); border-radius: 8px; padding: 0 8px; }
+.aka b.swap { animation: swap .3s ease-out; }
+@keyframes swap { from { transform: translateY(-10px) rotate(-4deg); opacity: 0; } }
+.teaser { display: flex; justify-content: center; gap: 4px; padding-block: 6px; }
+.teaser img { width: 31%; max-width: 150px; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border: 3px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.teaser img:nth-child(1) { transform: rotate(-7deg) translateY(6px); }
+.teaser img:nth-child(2) { transform: rotate(3deg); z-index: 1; }
+.teaser img:nth-child(3) { transform: rotate(8deg) translateY(10px); }
+.levels { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.levels li { font-weight: 700; font-size: 13px; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: var(--celeste); }
+.levels li:nth-child(2n) { background: var(--oro); }
+
+/* Foto con marco */
+.polaroid { margin: 0; align-self: center; width: min(100%, 360px); background: #fff; border: 3px solid var(--ink); padding: 12px 12px 14px; transform: rotate(-2deg); box-shadow: 6px 6px 0 var(--ink); color: var(--ink); }
+.polaroid img, .polaroid .ph { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border: 2px solid var(--ink); }
+.polaroid figcaption { margin-top: 8px; text-align: center; font-weight: 800; font-size: 15px; line-height: 1.2; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pair > * { margin: 0; padding: 0; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 var(--ink); cursor: zoom-in; }
+.pair > *:nth-child(odd) { transform: rotate(-2deg); }
+.pair > *:nth-child(even) { transform: rotate(2deg); }
+.pair img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; }
+
+.bubble { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); max-width: 86%; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 8px 14px; font-weight: 800; font-size: clamp(16px, 4.6vw, 21px); line-height: 1.15; text-align: center; box-shadow: 3px 3px 0 var(--ink); animation: pop .35s ease-out; z-index: 3; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 14px; background: var(--paper); border: 3px solid var(--ink); border-top: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); transform: translateX(-50%); }
+@keyframes pop { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+.bubble.static { position: relative; left: auto; top: auto; transform: none; align-self: center; margin-bottom: 4px; animation: popS .35s ease-out; }
+@keyframes popS { from { transform: scale(.6); opacity: 0; } }
+.money { font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+.meter { height: 22px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(-45deg, var(--oro) 0 10px, #ffd84d 10px 20px); transition: width .12s; }
+.dark .meter { background: #1d2440; border-color: var(--paper); }
+
+/* 1 Gimnasio */
+.gym { position: relative; align-self: center; width: min(100%, 400px); aspect-ratio: 1; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); background: #222; }
+.gym img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#gym-pump { opacity: 0; transition: opacity .15s; }
+.gym .bubble { top: auto; bottom: 18px; }
+.gym .bubble::after { display: none; }
+.rep { align-self: center; font-size: 24px; padding: 16px 34px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.rep.hit { animation: lift .15s; }
+.btn.oaa { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 10px 12px; }
+.btn.oaa img { display: block; width: min(280px, 70vw); height: auto; border: 3px solid var(--ink); border-radius: 10px; }
+@keyframes lift { 50% { transform: translateY(-8px) scale(1.06); } }
+
+/* 2 Cámara */
+.cctv { position: relative; align-self: center; width: min(100%, 380px); aspect-ratio: 3 / 4; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); background: #111; }
+.cctv > img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.65) contrast(1.1); }
+.cctv::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 4px); }
+.rec { position: absolute; top: 8px; left: 10px; z-index: 3; color: #ff4040; font-weight: 800; font-size: 13px; text-shadow: 0 0 4px #000; animation: blink 1s steps(2) infinite; }
+.camtag { position: absolute; bottom: 8px; right: 10px; z-index: 3; color: #fff; font: 700 12px ui-monospace, Consolas, monospace; text-shadow: 0 0 3px #000; }
+@keyframes blink { 50% { opacity: .35; } }
+.suspect { position: absolute; top: 28%; height: 62%; z-index: 1; border: 0; padding: 0; background: transparent; cursor: crosshair; }
+.suspect:hover { outline: 3px dashed rgba(255, 255, 255, .75); outline-offset: -3px; }
+.lock { position: absolute; left: 44%; top: 28%; width: 44%; height: 60%; z-index: 2; border: 4px solid #ff4040; animation: lockin .5s ease-out; }
+.lock::before { content: "SOSPECHOSO"; position: absolute; top: -4px; left: -4px; background: #ff4040; color: #fff; font-weight: 800; font-size: 12px; padding: 2px 8px; }
+@keyframes lockin { from { transform: scale(1.6); opacity: 0; } }
+.cctv .bubble { top: auto; bottom: 34px; }
+.cctv .bubble::after { display: none; }
+.ficha { position: relative; align-self: center; width: min(100%, 440px); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #dff2ff, var(--paper) 60%); box-shadow: 6px 6px 0 var(--ink); }
+.ficha-head { font-weight: 800; font-size: 13px; letter-spacing: .04em; background: var(--azul); color: var(--paper); border-bottom: 3px solid var(--ink); padding: 6px 12px; }
+.ficha-body { display: flex; gap: 12px; padding: 12px 12px 50px; }
+.ficha figure { margin: 0; flex: 0 0 38%; }
+.ficha figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 6px; cursor: zoom-in; }
+.ficha figcaption { margin-top: 4px; font-size: 11px; line-height: 1.2; color: var(--muted); }
+.ficha dl { margin: 0; min-width: 0; }
+.ficha dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ficha dd { margin: 0 0 6px; font-weight: 700; line-height: 1.25; }
+.ficha ul { margin: 0; padding-left: 16px; }
+.stamp { position: absolute; right: 10px; bottom: 10px; font-weight: 800; font-size: 20px; color: var(--rojo); border: 4px solid var(--rojo); border-radius: 8px; padding: 0 10px; transform: rotate(-14deg); opacity: .85; animation: stamp .4s ease-out; pointer-events: none; }
+@keyframes stamp { from { transform: rotate(-14deg) scale(2.4); opacity: 0; } }
+
+/* 3 Dead by Daylight */
+.skill { align-self: center; width: min(100%, 280px); border: 3px solid var(--oro); border-radius: 50%; overflow: hidden; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.skill canvas { display: block; width: 100%; height: auto; }
+.skill.shake { animation: nope .4s; }
+@keyframes nope { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+/* 4 Células áuricas */
+.shop { position: relative; align-self: center; width: min(100%, 400px); aspect-ratio: 4 / 5; overflow: hidden; border: 3px solid var(--oro); border-radius: 14px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle at 50% 30%, rgba(116, 200, 242, .3), transparent 60%), radial-gradient(circle at 50% 100%, rgba(214, 31, 44, .4), transparent 55%), var(--night); }
+.clau { position: absolute; left: 14%; bottom: 0; width: 72%; height: 86%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.clau svg, .clau img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
+.clau-tag { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: var(--oro); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 12px; font-weight: 800; font-size: 13px; pointer-events: none; z-index: 2; }
+.cell { position: absolute; left: 0; top: 0; width: 38px; height: 42px; display: grid; place-items: center; font-weight: 800; font-size: 11px; color: var(--ink); pointer-events: none; z-index: 2;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(135deg, #fff3b0, var(--oro) 45%, #c98a00); }
+
+/* 5 Consultorio */
+.call { position: relative; align-self: center; width: min(100%, 360px); }
+.call img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 12px; }
+.live { position: absolute; top: 10px; left: 10px; font-weight: 800; font-size: 13px; background: var(--rojo); color: var(--paper); padding: 2px 10px; border-radius: 6px; animation: blink 1s steps(2) infinite; }
+.blot { display: block; align-self: center; width: min(100%, 320px); height: auto; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt { font: 700 16px/1.2 var(--f); color: var(--ink); background: var(--celeste); border: 3px solid var(--ink); border-radius: 12px; padding: 12px 8px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.opt:nth-child(even) { background: var(--oro); }
+.opt:disabled { opacity: .5; cursor: default; }
+.receta { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); background: repeating-linear-gradient(#fff 0 27px, #d6e9f7 27px 28px); }
+.receta-head { font-weight: 800; color: var(--azul); border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+
+/* 6 Unidos y organizados */
+.cuadro { position: relative; margin: 0; align-self: center; width: min(100%, 420px); padding: 16px 18px 18px; background: var(--paper); border: 12px solid var(--wood); outline: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(-1.5deg); }
+.franja { height: 18px; border: 2px solid var(--ink); background: linear-gradient(var(--celeste) 33%, #fff 33% 66%, var(--celeste) 66%); margin-bottom: 12px; }
+.cuadro blockquote { margin: 0; font-weight: 800; font-size: 19px; line-height: 1.3; }
+.cuadro figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.plaza { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#9fd8ff, #dff2ff 52%, #cfc7b4 52%); }
+.casa { position: absolute; left: 28%; top: 10%; width: 44%; height: 40%; background: #f4a9b9; border: 3px solid var(--ink); border-bottom: 0; }
+.casa::before { content: ""; position: absolute; left: 50%; top: 18%; width: 34%; height: 30%; transform: translateX(-50%); background: #fff; border: 3px solid var(--ink); border-bottom-width: 6px; }
+.casa::after { content: "BALCÓN"; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); font-weight: 800; font-size: 10px; letter-spacing: .1em; }
+.plaza-n { position: absolute; left: 8px; top: 8px; z-index: 2; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; font-weight: 800; font-size: 13px; }
+.compa { position: absolute; transform: translate(-50%, -50%); animation: popc .35s ease-out; font-size: 22px; line-height: 1; }
+.compa.flag { width: 26px; height: 17px; border: 2px solid var(--ink); background: linear-gradient(var(--celeste) 33%, #fff 33% 66%, var(--celeste) 66%); }
+.compa.txt { font-weight: 800; font-size: 12px; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; padding: 1px 5px; }
+.banner { position: absolute; left: 50%; transform: translateX(-50%) rotate(-3deg); z-index: 1; white-space: nowrap; font-weight: 800; font-size: clamp(11px, 3.2vw, 15px); padding: 2px 10px; border: 2px solid var(--ink); background: linear-gradient(var(--celeste) 0 25%, #fff 25% 75%, var(--celeste) 75%); animation: popS .35s ease-out; }
+.banner.alt { transform: translateX(-50%) rotate(3deg); background: var(--azul); color: var(--oro); }
+.compa.boca { width: 26px; height: 17px; border: 2px solid var(--ink); background: linear-gradient(var(--azul) 33%, var(--oro) 33% 66%, var(--azul) 66%); }
+.compa.grita { animation: grita .45s ease-out; z-index: 2; }
+@keyframes grita { 50% { transform: translate(-50%, -50%) scale(1.8); } }
+@keyframes popc { from { transform: translate(-50%, 40%) scale(.3); opacity: 0; } }
+.bombo { align-self: center; width: 170px; border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bombo svg { display: block; width: 100%; height: auto; transition: transform .06s; }
+.bombo.hit svg { transform: scale(.92) rotate(-3deg); }
+
+/* 6b La plaza: gorila, helicóptero y balcón */
+.gorila { position: absolute; left: 74%; top: 70%; width: 24%; aspect-ratio: 1; translate: -50% -50%; z-index: 3; border-radius: 50%; border: 3px solid var(--ink); object-fit: cover; object-position: 62% 40%; background: #fff; animation: popS .3s ease-out; transition: width .15s; }
+.gorila.shake { animation: nope .3s; }
+.heli { position: absolute; left: 0; top: 0; z-index: 4; font-size: clamp(30px, 9vw, 46px); line-height: 1; }
+.balcon-cris { position: absolute; left: 50%; top: 2%; width: 23%; aspect-ratio: 1; translate: -50% 0; z-index: 3; object-fit: cover; border: 3px solid var(--ink); border-radius: 10px; animation: popS .5s ease-out; }
+.pancho { position: absolute; left: 50%; bottom: 0; z-index: 4; font-size: 30px; line-height: 1; }
+.plaza .bubble { font-size: clamp(13px, 3.6vw, 17px); padding: 5px 10px; max-width: 60%; }
+.bubble.up::after { bottom: auto; top: -14px; transform: translateX(-50%) rotate(180deg); }
+.tv { position: relative; align-self: center; width: min(100%, 420px); overflow: hidden; border: 10px solid #232323; border-radius: 16px; background: #000; box-shadow: 6px 6px 0 var(--ink); }
+.tv img { display: block; width: 100%; height: auto; }
+.tv-live { position: absolute; top: 8px; left: 8px; background: var(--rojo); color: #fff; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; animation: blink 1s steps(2) infinite; }
+.tv-zocalo { background: var(--azul); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.3; padding: 6px 10px; border-top: 4px solid var(--oro); }
+.tv-zocalo b { background: var(--oro); color: var(--ink); padding: 0 6px; margin-right: 6px; }
+.gym.parrillero { aspect-ratio: 3 / 4; }
+.gym.parrillero .bubble { top: 3%; bottom: auto; left: 70%; max-width: 54%; }
+.gym.parrillero .bubble::after { display: block; }
+
+/* 8b El tendedero */
+.tendedero { position: relative; display: flex; justify-content: center; gap: 16px; padding-top: 28px; }
+.tendedero::before { content: ""; position: absolute; left: -6px; right: -6px; top: 12px; height: 3px; border-radius: 2px; background: #6b6b6b; }
+.colgado { position: relative; margin: 0; width: 44%; max-width: 190px; padding: 6px 6px 8px; background: #fff; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform-origin: 50% -16px; animation: viento 2.6s ease-in-out infinite; }
+.colgado:nth-child(2) { animation-delay: -1.3s; }
+.colgado::before { content: ""; position: absolute; left: 50%; top: -22px; width: 10px; height: 24px; transform: translateX(-50%); background: var(--wood); border: 2px solid var(--ink); border-radius: 3px; }
+.colgado img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.tendedero { align-items: flex-start; }
+.colgado figcaption { margin-top: 6px; text-align: center; font-weight: 800; font-size: 13px; line-height: 1.2; }
+@keyframes viento { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* 7 Asado */
+.parri { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding: 22px 16px; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink);
+  background: repeating-linear-gradient(90deg, #555 0 4px, transparent 4px 22px), radial-gradient(circle at 50% 120%, #ff7a1a, #b3260f 45%, #2b1a14 80%); }
+.chori { height: 44px; border: 3px solid var(--ink); border-radius: 999px; cursor: pointer; padding: 0; background: #e98aa0; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .18); transition: background .2s; touch-action: manipulation; }
+.chori[data-c="1"] { background: #c8654f; }
+.chori[data-c="2"] { background: #9a4a2c; }
+.chori[data-c="3"] { background: #6b3218; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25), 0 0 0 3px var(--oro); cursor: default; }
+.chori.hit { animation: lift .15s; }
+.cultura { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.cultura li { font-weight: 700; font-size: 14px; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: var(--celeste); }
+.cultura li:nth-child(2n) { background: var(--oro); }
+
+/* 8 Penales */
+.cancha { position: relative; align-self: center; width: min(100%, 420px); aspect-ratio: 4 / 3; overflow: hidden; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); background: repeating-linear-gradient(90deg, #3aa346 0 40px, #34963f 40px 80px); }
+.tribuna { position: absolute; left: 0; right: 0; top: 0; height: 22%; background: repeating-linear-gradient(90deg, var(--azul) 0 14px, var(--oro) 14px 28px); border-bottom: 3px solid var(--ink); display: grid; place-items: center; }
+.tribuna span { background: var(--ink); color: var(--oro); font-weight: 800; font-size: 13px; letter-spacing: .1em; padding: 1px 10px; border-radius: 4px; }
+.arco { position: absolute; left: 12%; top: 27%; width: 76%; height: 36%; border: 6px solid #fff; border-bottom: 0;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 12px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 12px); }
+.arquero { position: absolute; left: 50%; bottom: -4px; width: 24%; transform: translateX(-50%); transition: transform .32s ease-out; }
+.arquero svg { display: block; width: 100%; height: auto; }
+.arquero .cara { position: absolute; left: 50%; top: -12%; width: 62%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--ink); object-fit: cover; object-position: 62% 40%; background: #fff; }
+.pair.center { align-items: start; }
+.pair.center img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.mira { position: absolute; top: 45%; left: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); border: 4px solid var(--rojo); border-radius: 50%; box-shadow: 0 0 0 2px #fff; z-index: 2; }
+.punto { position: absolute; left: 50%; top: 82%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; }
+.pelota { position: absolute; left: 50%; top: 82%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--ink); z-index: 3;
+  background: radial-gradient(circle at 50% 50%, var(--ink) 0 22%, transparent 23%), radial-gradient(circle at 35% 30%, #fff 0 55%, #ddd 56%); }
+.relato { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; margin: 0; padding: 6px 10px; border: 2px solid var(--oro); border-radius: 10px; background: rgba(13, 21, 48, .88); color: var(--paper); font-weight: 800; font-size: clamp(14px, 4vw, 18px); text-align: center; animation: popS .3s ease-out; }
+.relato::before { content: "🎙️ EL RELATOR: "; color: var(--oro); font-size: .75em; letter-spacing: .04em; }
+
+/* 8 El CS */
+.arena { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 3px solid var(--oro); border-radius: 14px; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(#7fb6d9 0 24%, #e4c88f 24% 30%, #d9b97a 30% 52%, #b08b52 52%); }
+.arena::before { content: "de_negrochea"; position: absolute; left: 50%; top: 9%; transform: translateX(-50%); font: 800 14px ui-monospace, Consolas, monospace; color: rgba(13, 21, 48, .45); }
+.crate { position: absolute; z-index: 2; border: 4px solid #6b4a22; background: linear-gradient(45deg, transparent 45%, #6b4a22 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #6b4a22 45% 55%, transparent 55%), #c0905a; }
+.terro { position: absolute; z-index: 1; width: 11%; transform: translate(-50%, -100%); border: 0; padding: 0; background: none; cursor: crosshair; animation: peek .16s ease-out; }
+.terro.open { z-index: 2; }
+.terro svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.terro.dead { animation: fallen .45s forwards; pointer-events: none; }
+@keyframes peek { from { transform: translate(-50%, -55%); opacity: 0; } }
+@keyframes fallen { to { transform: translate(-50%, -100%) rotate(85deg); opacity: 0; } }
+.player { position: absolute; left: 0; bottom: 0; width: 36%; z-index: 3; overflow: hidden; pointer-events: none; border: 3px solid var(--oro); border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; background: #222; }
+.player img { display: block; width: 100%; height: auto; }
+.player .tag { position: absolute; left: 0; right: 0; top: 0; background: rgba(13, 19, 38, .8); color: var(--oro); font-weight: 800; font-size: 11px; padding: 2px 6px; }
+.player.dead img { filter: grayscale(1) brightness(.55); }
+.player.dead::after { content: "MUERTO"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--rojo); font-weight: 800; font-size: 26px; transform: rotate(-12deg); text-shadow: 0 0 6px #000; }
+.tracer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.killfeed { position: absolute; top: 8px; right: 8px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
+.killfeed span { background: rgba(13, 19, 38, .85); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .25); max-width: 92%; text-align: right; }
+.killfeed span.me { border-color: var(--rojo); color: #ffb3b8; }
+.arena-msg { position: absolute; inset: 0; z-index: 6; margin: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #fff; font-weight: 800; font-size: clamp(18px, 5vw, 24px); background: rgba(13, 19, 38, .6); }
+.arena.flash { animation: flash .7s; }
+.arena.roto { animation: nope .45s; }
+.arena.tilt { animation: tilt .22s linear infinite; }
+@keyframes tilt { 25% { transform: translate(-4px, 1px) rotate(-.7deg); } 75% { transform: translate(4px, -1px) rotate(.7deg); } }
+.arena-msg.grande { color: #ff4d5a; font-size: clamp(26px, 8vw, 40px); line-height: 1.1; background: rgba(13, 19, 38, .35); text-shadow: 0 0 10px #000, 0 0 2px #000; animation: popS .3s ease-out; }
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .8)); }
+.arena.apagada::after { content: "SIN SEÑAL"; position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: #050505; color: #6b6b6b; font: 800 20px ui-monospace, Consolas, monospace; letter-spacing: .2em; animation: apagon .35s ease-in; }
+@keyframes apagon { from { clip-path: inset(48% 0 48% 0); background: #fff; } }
+@keyframes flash { 0% { box-shadow: inset 0 0 0 999px rgba(214, 31, 44, .7); } }
+.score { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chat { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 253, 244, .2); font: 700 13px/1.35 ui-monospace, Consolas, monospace; }
+.chat span { animation: popS .3s ease-out both; }
+.chat b { color: var(--oro); }
+.chat .eq b { color: var(--celeste); }
+.score th, .score td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255, 253, 244, .25); }
+.score th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--oro); }
+.score td:not(:first-child), .score th:not(:first-child) { text-align: right; }
+
+/* Final */
+.final-msg { font-size: 19px; }
+.signed { font-weight: 700; }
+
+.lightbox { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; background: rgba(13, 21, 48, .92); cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 80vh; border: 3px solid var(--paper); border-radius: 10px; }
+.lightbox span { color: var(--paper); font-weight: 800; font-size: 14px; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 88; }
+
+/* La previa: el vaso de fernet */
+.barra { display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding: 16px; border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#fff6dc, #f2dfb0); }
+.vaso { position: relative; flex: none; width: 110px; height: 190px; overflow: hidden; border: 4px solid var(--ink); border-top: 0; border-radius: 0 0 20px 20px; background: rgba(255, 255, 255, .6); }
+.liq { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #1d0f08; transition: background .3s; }
+.liq.mezcla { background: #4a230f; box-shadow: inset 0 9px 0 #e9d6b2; }
+.hielos { position: absolute; inset: 0; pointer-events: none; }
+.hielo { position: absolute; width: 30px; height: 28px; border: 2px solid rgba(13, 21, 48, .5); border-radius: 6px; background: rgba(200, 235, 255, .75); animation: popS .25s ease-out; }
+.marca { position: absolute; left: 0; right: 0; bottom: 30%; border-top: 3px dashed var(--rojo); }
+.marca-txt { position: absolute; right: 4px; bottom: calc(30% + 2px); font-weight: 800; font-size: 11px; color: var(--rojo); }
+.ingredientes { display: flex; flex-direction: column; gap: 10px; }
+.ingr { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; font: 800 15px var(--f); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ingr img { width: 44px; height: 44px; object-fit: contain; pointer-events: none; }
+.ingr.on { background: var(--oro); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.ingr:disabled { opacity: .4; cursor: default; }
+
+/* La salida: el killer y la palanca */
+.escape { position: relative; width: 100%; aspect-ratio: 688 / 445; overflow: hidden; border: 3px solid var(--oro); border-radius: 14px; }
+.esc-fondo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.esc-killer { position: absolute; right: 4%; top: 6%; width: 18%; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--rojo); border-radius: 50%; opacity: .55; transition: width .3s linear, opacity .3s; box-shadow: 0 0 18px rgba(214, 31, 44, .7); }
+.palanca { position: absolute; left: 4%; bottom: 5%; width: 30%; padding: 0; border: 3px solid var(--oro); border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; touch-action: manipulation; }
+.palanca img { display: block; width: 100%; height: auto; pointer-events: none; }
+.palanca.hit { animation: lift .12s; }
+.escape.cerca { animation: nope .3s; }
+
+/* El parcial */
+.aula { position: relative; width: 100%; aspect-ratio: 546 / 366; overflow: hidden; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); }
+.aula-fondo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profe { position: absolute; left: 3%; bottom: 0; width: 27%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border: 3px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0; animation: popS .35s ease-out; }
+.aula .bubble { left: 62%; top: 6%; max-width: 64%; font-size: clamp(13px, 3.8vw, 18px); }
+.aula .bubble::after { display: none; }
+.pizarron { padding: 14px 16px; border: 8px solid var(--wood); border-radius: 10px; background: #24553a; color: #f4f1e6; font-weight: 700; font-size: 18px; line-height: 1.3; box-shadow: 4px 4px 0 var(--ink); }
+.libreta { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 3px solid var(--ink); border-radius: 12px; background: #fdf6e3; box-shadow: 5px 5px 0 var(--ink); }
+.libreta-head { font-weight: 800; color: var(--azul); border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.nota { font-weight: 800; font-size: 28px; color: var(--rojo); }
+.firma { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-family: "Brush Script MT", cursive; font-size: 22px; line-height: 1.1; }
+.firma small { font-family: var(--f); font-size: 12px; color: var(--muted); }
+.firma img { width: 64px; height: 64px; object-fit: cover; object-position: top; border: 2px solid var(--ink); border-radius: 50%; }
+
+/* El algoritmo gorila */
+.celu { align-self: center; width: min(100%, 280px); padding: 10px; border-radius: 30px; background: #111; box-shadow: 6px 6px 0 var(--ink); }
+.celu-pantalla { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 20px; background: #000; }
+.celu-pantalla img { display: block; width: 100%; height: 100%; object-fit: contain; animation: popS .25s ease-out; }
+.tt-side { position: absolute; right: 8px; bottom: 70px; display: flex; flex-direction: column; gap: 12px; text-align: center; color: #fff; font-size: 22px; line-height: 1; text-shadow: 0 0 4px #000; pointer-events: none; }
+.tt-side small { font-size: 11px; font-weight: 700; }
+.tt-x { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border: 2px solid #fff; border-radius: 999px; background: rgba(0, 0, 0, .7); color: #fff; font: 800 14px var(--f); white-space: nowrap; cursor: pointer; }
+.tt-caption { position: absolute; left: 10px; right: 56px; bottom: 14px; margin: 0; color: #fff; font-weight: 800; font-size: 14px; line-height: 1.25; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+#dbd-photo { display: flex; flex-direction: column; gap: 22px; }
+#final-photo { display: flex; flex-direction: column; gap: 22px; }
+.tilt-meter span { background: repeating-linear-gradient(-45deg, var(--rojo) 0 10px, #ff6b75 10px 20px); }
+
+/* La llamada */
+.llamada { position: relative; align-self: center; width: min(100%, 320px); overflow: hidden; border: 3px solid var(--oro); border-radius: 18px; background: #1e1f22; }
+.call-ring { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 78px 16px 26px; color: #f2f3f5; }
+.call-avatar { width: 124px; height: 124px; background: #fff url("fotos/dbdito.png") 40% 14% / 250% auto no-repeat; border: 4px solid #3f4147; border-radius: 50%; box-shadow: 0 0 0 6px rgba(35, 165, 90, .35); }
+.llamada.sonando .call-avatar { animation: ring .5s ease-in-out infinite; }
+@keyframes ring { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+.call-name { margin-top: 8px; font-size: 22px; }
+.call-sub { font-size: 14px; color: #b5bac1; }
+.call-acts { display: flex; gap: 34px; margin-top: 22px; }
+.call-btn { width: 58px; height: 58px; border: 0; border-radius: 50%; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, .4); }
+.call-btn.no { background: #da373c; }
+.call-btn.si { background: #23a55a; }
+.call-btn:active { transform: translateY(2px); box-shadow: none; }
+.call-en { position: relative; }
+.call-grande { display: block; width: 100%; height: auto; }
+.call-chico { position: absolute; right: 8px; bottom: 8px; width: 36%; aspect-ratio: 1; object-fit: cover; border: 3px solid #23a55a; border-radius: 12px; background: #fff; }
+.llamada .bubble { top: 8px; width: max-content; max-width: 88%; }
+.llamada .bubble::after { display: none; }
+.call-chat { display: flex; flex-direction: column; gap: 10px; min-height: 120px; padding: 12px 14px 16px; background: #313338; color: #dbdee1; font-size: 16px; line-height: 1.3; }
+.call-chat p { margin: 0; animation: popS .35s ease-out; }
+.call-chat b { display: block; font-size: 13px; }
+.call-chat .n1 { color: #f0b232; }
+.call-chat .n2 { color: #23a55a; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4">✌</span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="lightbox" id="lightbox" tabindex="-1" hidden><img alt="Foto en grande"><span>tocá para cerrar</span></div>
+
+<div class="wrap">
+  <div class="hud">
+    <span class="pill" id="hud-level">INICIO</span>
+    <div class="nav" id="nav" hidden>
+      <button class="navb" id="nav-prev" type="button">◀ ANTERIOR</button>
+      <button class="navb" id="nav-rep" type="button">↺ REPETIR</button>
+      <button class="navb" id="nav-next" type="button">SALTEAR ▶</button>
+    </div>
+  </div>
+
+  <!-- INICIO -->
+  <section class="screen" id="s-start">
+    <span class="eyebrow">de Negrochea para el mundo, kumpañero</span>
+    <h1>EL JUEGO DEL</h1>
+    <span class="sticker huge">MASI</span>
+    <p class="aka">alias <b id="aka">Chadberto Gagandez☭♿</b></p>
+    <div class="teaser" aria-hidden="true">
+      <img src="fotos/masi-mamado.webp" alt="">
+      <img src="fotos/skibidipapu.jpg" alt="">
+      <img src="fotos/masi-cs.jpg" alt="">
+    </div>
+    <p class="lead">Catorce niveles, cero gorilas. Si llegás al final sos kukardo de manual.</p>
+    <ul class="levels">
+      <li>La previa</li><li>El gimnasio</li><li>Cámara de seguridad</li><li>La llamada</li><li>El generador</li><li>La salida</li><li>Células áuricas</li><li>El consultorio</li><li>El parcial</li><li>Unidos y organizados</li><li>El algoritmo gorila</li><li>El asado</li><li>La Bombonera</li><li>El CS</li>
+    </ul>
+    <button class="btn" id="btn-play" type="button">▶ ARRANCÁ, KUMPAÑERO</button>
+    <p class="small">Subile el volumen, perro.</p>
+  </section>
+
+  <!-- 1 GIMNASIO -->
+  <section class="screen" id="s-gym" hidden>
+    <span class="eyebrow">Nivel 1 · El gimnasio</span>
+    <h2 id="gym-title">Poné mamado al Masi</h2>
+    <p class="lead">Dale a la repe a lo loco, que si parás se desinfla.</p>
+    <div class="gym">
+      <img src="fotos/masi-original.jpg" alt="El Masi tomando una lata en una previa">
+      <img src="fotos/masi-mamado.webp" alt="" id="gym-pump">
+      <p class="bubble" id="gym-bubble">flaco de psicología</p>
+    </div>
+    <div class="meter"><span id="gym-bar"></span></div>
+    <p class="small" id="gym-count">0 / 30 repes</p>
+    <button class="btn oro rep" id="gym-rep" type="button">💪 REPE</button>
+    <p class="sticker" id="gym-done" hidden>EL MÁS CHAD DE TODO NEGROCHEA</p>
+    <button class="btn oaa" id="gym-next" type="button" hidden><img src="fotos/homero-oaa.png" alt="Homero haciendo fuerza con una lata en la mano: oaa"><span>OAA AL FALLO →</span></button>
+  </section>
+
+  <!-- LA PREVIA -->
+  <section class="screen" id="s-previa" hidden>
+    <span class="eyebrow">Nivel 2 · La previa</span>
+    <h2 id="previa-title">Armale el fernet al Masi</h2>
+    <p class="lead">Hielo, un toque de fernet y Coca hasta arriba. Mantené apretado para servir.</p>
+    <div class="barra">
+      <div class="vaso" id="vaso"><div class="liq" id="liq"></div><div class="hielos" id="hielos"></div><div class="marca"></div><span class="marca-txt">30%</span></div>
+      <div class="ingredientes">
+        <button class="ingr" id="b-hielo" type="button"><img src="fotos/hielera.png" alt="" draggable="false"><span>HIELO</span></button>
+        <button class="ingr" id="b-fernet" type="button"><img src="fotos/fernet.png" alt="" draggable="false"><span>FERNET</span></button>
+        <button class="ingr" id="b-coca" type="button"><img src="fotos/coca.png" alt="" draggable="false"><span>COCA</span></button>
+      </div>
+    </div>
+    <p class="money" id="previa-pct">Fernet 0% · Coca 0%</p>
+    <p class="small" id="previa-msg">Primero el hielo, tres cubitos.</p>
+    <div class="col" id="previa-res" hidden>
+      <p class="sticker" id="previa-verdict"></p>
+      <div id="previa-foto"></div>
+      <div class="btn-row"><button class="btn alt" id="previa-retry" type="button">OTRO VASO</button><button class="btn" id="previa-next" type="button" hidden>SALUD, KUMPA →</button></div>
+    </div>
+  </section>
+
+  <!-- 2 CÁMARA DE SEGURIDAD -->
+  <section class="screen" id="s-cctv" hidden>
+    <span class="eyebrow">Nivel 2 · Cámara de seguridad</span>
+    <h2 id="cctv-title">Marcá al sospechoso</h2>
+    <p class="lead">Marcá al que saca bíceps en la vereda.</p>
+    <div class="cctv">
+      <img src="fotos/camara-1.jpg" alt="Cámara de seguridad: dos pibes sacando bíceps en la vereda">
+      <span class="rec">● REC</span><span class="camtag">CAM 02 · VEREDA</span>
+      <button class="suspect" id="sus-a" type="button" style="left:5%;width:38%" aria-label="El de la izquierda"></button>
+      <button class="suspect" id="sus-b" type="button" style="left:43%;width:47%" aria-label="El de la derecha"></button>
+      <div class="lock" id="cctv-lock" hidden></div>
+      <p class="bubble" id="cctv-bubble" hidden></p>
+    </div>
+    <div class="col" id="cctv-res" hidden>
+      <div class="ficha">
+        <div class="ficha-head">COMISARÍA 1ª DE NEGROCHEA · PRONTUARIO</div>
+        <div class="ficha-body">
+          <figure><img src="fotos/chadberto.jpg" alt="Retrato hablado: un fisicoculturista canoso sacando bíceps" id="ficha-img"><figcaption>retrato hablado según testigos</figcaption></figure>
+          <dl>
+            <dt>Nombre</dt><dd>EL MASI</dd>
+            <dt>Alias</dt><dd><ul><li>Chadberto Gagandez☭♿</li><li>Ryan Gosling</li><li>El Skibidi</li><li>Jeffrey Chadstein</li></ul></dd>
+            <dt>Cargo</dt><dd>salir enfierrado a la plaza a militar</dd>
+          </dl>
+        </div>
+        <div class="stamp">CULPABLE</div>
+      </div>
+      <div class="pair" id="cctv-pair"></div>
+      <p class="sticker celeste">lo agarraron en modo diddy</p>
+      <p class="lead">Flaco de psicología: la yuta era minubi, así que la manipuló y se fue.</p>
+      <button class="btn" id="cctv-next" type="button">BIEN DE PSICÓLOGO →</button>
+    </div>
+  </section>
+
+  <!-- 3 DEAD BY DAYLIGHT -->
+  <section class="screen dark" id="s-dbd" hidden>
+    <span class="eyebrow">Nivel 3 · El generador</span>
+    <h2 id="dbd-title">A ver esas horas de gordito DbD, demuéstrelo badre</h2>
+    <div class="col" id="dbd-play">
+      <p class="lead">Superá las pruebas de habilidad.</p>
+      <div class="skill" id="skill"><canvas id="dbd-cv" width="260" height="260" aria-label="Prueba de habilidad: tocá cuando la aguja pase por la zona blanca"></canvas></div>
+      <div class="meter"><span id="dbd-bar"></span></div>
+      <p class="money" id="dbd-pct">Generador: 0%</p>
+      <p class="small" id="dbd-msg">Esperá el aviso…</p>
+    </div>
+    <div class="col" id="dbd-res" hidden>
+      <div id="dbd-photo"></div>
+      <p class="sticker">este degenerado es adicto a las negrardas ricas del dbd</p>
+      <button class="btn" id="dbd-next" type="button">QUÉ RICO →</button>
+    </div>
+  </section>
+
+  <!-- LA SALIDA -->
+  <section class="screen dark" id="s-salida" hidden>
+    <span class="eyebrow">Nivel 5 · La salida</span>
+    <h2 id="salida-title">Abrí la puerta antes de que llegue el killer</h2>
+    <p class="lead">Dale a la palanca a lo loco.</p>
+    <div class="escape" id="escape">
+      <img class="esc-fondo" src="fotos/salida.jpg" alt="La salida del mapa con la caja de la palanca">
+      <img class="esc-killer" id="killer" src="fotos/killer.gif" alt="El killer acercándose entre la niebla">
+      <button class="palanca" id="palanca" type="button" aria-label="Tirar de la palanca"><img src="fotos/palanca.jpg" alt="" draggable="false"></button>
+    </div>
+    <div class="meter"><span id="salida-bar"></span></div>
+    <p class="small" id="salida-msg">Tocá la palanca para arrancar.</p>
+    <div class="col" id="salida-res" hidden>
+      <p class="sticker" id="salida-sticker"></p>
+      <figure class="polaroid"><img src="fotos/curando.webp" alt="Captura de Dead by Daylight: te está curando Chadberto Gagandez"><figcaption>"te está curando Chadberto Gagandez☭♿"</figcaption></figure>
+      <button class="btn" id="salida-next" type="button">SEGUÍ, SOBREVIVIENTE →</button>
+    </div>
+  </section>
+
+  <!-- 4 CÉLULAS ÁURICAS -->
+  <section class="screen dark" id="s-aur" hidden>
+    <span class="eyebrow">Nivel 4 · Células áuricas</span>
+    <h2>Tirale células áuricas a Claudette</h2>
+    <p class="lead">Fajala con las células a la butita magrona, así queda bien chocha.</p>
+    <div class="shop" id="shop">
+      <button class="clau" id="clau" type="button" aria-label="Tirarle células áuricas a Claudette"></button>
+      <span class="clau-tag">CLAUDETTE</span>
+    </div>
+    <span class="money" id="aur-money">0 AC</span>
+    <p class="sticker" id="aur-done" hidden>la dejaste chupete en ortovich a la wacha</p>
+    <button class="btn" id="aur-next" type="button" hidden>ME ENCANTA EL CHOCHOVICH NEGROVICH →</button>
+  </section>
+
+  <!-- 5 CONSULTORIO -->
+  <section class="screen" id="s-psi" hidden>
+    <span class="eyebrow">Nivel 5 · El consultorio</span>
+    <h2>Sesión con el Lic. Masi</h2>
+    <div class="col" id="psi-play">
+      <div class="call"><img src="fotos/discord.jpg" alt="El Masi con auriculares en videollamada"><span class="live">● EN SESIÓN</span></div>
+      <p class="bubble static" id="psi-bubble">contame, ¿qué ves en esta mancha?</p>
+      <canvas class="blot" id="blot" width="300" height="220" aria-label="Mancha de tinta"></canvas>
+      <div class="opts" id="psi-opts"></div>
+      <p class="small" id="psi-count">Lámina 1 de 3</p>
+    </div>
+    <div class="col" id="psi-res" hidden>
+      <div class="receta">
+        <div class="receta-head">LIC. MASI · PSICÓLOGO (le faltan un par de finales)</div>
+        <p><b>Diagnóstico:</b> el paciente está perfecto. El que tiene una fijación es el licenciado: le gustan las mujeres de bellos pies.</p>
+        <p><b>Tratamiento:</b> está como iglesia abandonada: ya no tiene cura. Va a morir chupando patas porque no le cabe una.</p>
+        <p class="small">Honorarios: 90 dólares la sesión. Acepta membresías de OnlyFeet.</p>
+      </div>
+      <p class="sticker celeste">estudia psicología pero su afición real son las patubis</p>
+      <button class="btn" id="psi-next" type="button">ME DIO EL ALTA →</button>
+    </div>
+  </section>
+
+  <!-- EL PARCIAL -->
+  <section class="screen" id="s-parcial" hidden>
+    <span class="eyebrow">Nivel 8 · El parcial</span>
+    <h2>Parcial de Psicología</h2>
+    <p class="lead">Respondé como respondería el Masi.</p>
+    <div class="col" id="parcial-play">
+      <div class="aula">
+        <img class="aula-fondo" src="fotos/aula.png" alt="Un aula vacía con pizarrón">
+        <img class="profe" id="profe" src="fotos/freud.png" alt="El profesor">
+        <p class="bubble" id="profe-bubble"></p>
+      </div>
+      <p class="pizarron" id="pregunta"></p>
+      <div class="opts" id="parcial-opts"></div>
+      <p class="small" id="parcial-count">Pregunta 1 de 4</p>
+    </div>
+    <div class="col" id="parcial-res" hidden>
+      <div class="libreta">
+        <div class="libreta-head">LIBRETA UNIVERSITARIA · PSICOLOGÍA</div>
+        <p><b>Alumno:</b> Chadberto Gagandez☭♿ (alias el Masi)</p>
+        <p><b>Nota:</b> <span class="nota">10</span> (diez)</p>
+        <p><b>Observaciones:</b> tenés un 10 por kukardo.</p>
+        <div class="firma"><img src="fotos/peron.png" alt="Perón sonriendo"><span>J. D. Perón<br><small>profesor invitado</small></span></div>
+      </div>
+      <button class="btn" id="parcial-next" type="button">A LA PLAZA, KUMPAÑERO →</button>
+    </div>
+  </section>
+
+  <!-- 6 UNIDOS Y ORGANIZADOS -->
+  <section class="screen" id="s-peron" hidden>
+    <span class="eyebrow">Nivel 6 · Unidos y organizados</span>
+    <h2 id="peron-title">Llenale la Plaza de Mayo al Masi</h2>
+    <figure class="cuadro">
+      <div class="franja"></div>
+      <blockquote>“Ya de bebé en mi casa hay una foto de Perón en la cocina, y ahora de grande, unidos y organizados junto a Néstor y Cristina.”</blockquote>
+      <figcaption>el Masi, kukardo de pura cepa</figcaption>
+    </figure>
+    <p class="lead" id="peron-lead">Dale al bombo y llená la plaza.</p>
+    <div class="plaza" id="plaza"><div class="casa"></div><span class="plaza-n" id="plaza-n">0 kumpañeros</span></div>
+    <button class="bombo" id="bombo" type="button" aria-label="Tocar el bombo"></button>
+    <p class="small" id="cancion-msg" hidden>Con la canción de fondo, como corresponde.</p>
+    <div class="col" id="peron-res" hidden>
+      <p class="sticker azul">LA PLAZA ESTÁ LLENA, KUMPAÑERO</p>
+      <div class="tv">
+        <span class="tv-live">● EN VIVO · PLAZA DE MAYO</span>
+        <img src="fotos/cristina-facha-2.jpg" alt="Cristina sonriendo con anteojos pixelados de meme">
+        <p class="tv-zocalo"><b>ÚLTIMO MOMENTO</b> la sheina salió al balcón y se la re aplicó al Javier Muigei</p>
+      </div>
+      <figure class="polaroid"><img src="fotos/cristina-choripan.gif" alt="Cristina con la mano en el pecho mirando un chorizo que flota por el espacio"><figcaption>adicta al chori como el Masi</figcaption></figure>
+      <div class="pair center" id="peron-pair"></div>
+      <p class="sticker celeste">a Boca lo inventó Perón</p>
+      <p class="lead">Peronista como Riquelme, kukardo hasta las tetovich.</p>
+      <button class="btn" id="peron-next" type="button">A PRENDER LA PARRI →</button>
+    </div>
+  </section>
+
+  <!-- EL ALGORITMO GORILA -->
+  <section class="screen" id="s-tiktok" hidden>
+    <span class="eyebrow">Nivel 10 · El algoritmo gorila</span>
+    <h2 id="tt-title">Al Masi se le llenó el TikTok de gorilas</h2>
+    <p class="lead">Tocá "No me interesa" antes de que se te arruine el algoritmo.</p>
+    <div class="celu">
+      <div class="celu-pantalla" id="tt-pantalla">
+        <img id="tt-img" src="fotos/kukas-1.png" alt="Video gorila">
+        <div class="tt-side"><span>♥<br><small id="tt-likes">12K</small></span><span>💬<br><small>3K</small></span><span>↗</span></div>
+        <button class="tt-x" id="tt-x" type="button">🚫 No me interesa</button>
+        <p class="tt-caption" id="tt-caption" hidden></p>
+      </div>
+    </div>
+    <div class="meter tilt-meter"><span id="tt-bar"></span></div>
+    <p class="small" id="tt-msg">Algoritmo arruinado</p>
+    <div class="col" id="tt-res" hidden>
+      <p class="sticker celeste">algoritmo peronizado</p>
+      <p class="lead">Ahora le aparecen la cocinebria, rolingas cocinando y memes kukas. Como debe ser.</p>
+      <button class="btn" id="tt-next" type="button">A COMER CHORI →</button>
+    </div>
+  </section>
+
+  <!-- 7 EL ASADO -->
+  <section class="screen" id="s-asado" hidden>
+    <span class="eyebrow">Nivel 7 · El asado de la militancia</span>
+    <h2 id="asado-title">Prendé la parri para los kumpañeros</h2>
+    <p class="lead">Hacele la gamba al parrillero bostero y cociná los choris tocándolos, como a vos te gusta iiiiaaaaa</p>
+    <div class="parri" id="parri"></div>
+    <div class="col" id="asado-res" hidden>
+      <div class="gym parrillero">
+        <img src="fotos/parrillero-bostero.jpg" alt="Un hincha de Boca haciendo el asado con el pulgar arriba">
+        <p class="bubble">grasias mostro, feli cumple</p>
+      </div>
+      <p class="sticker celeste">te comiste altos choris y de postre un mosquito</p>
+      <figure class="polaroid"><img src="fotos/chori-bombonera.jpg" alt="Choripanes en la parrilla y la Bombonera de fondo"></figure>
+      <button class="btn" id="asado-next" type="button">SOY DE BOCA Y PERONNEGRO →</button>
+    </div>
+  </section>
+
+  <!-- 8 LA BOMBONERA -->
+  <section class="screen" id="s-pen" hidden>
+    <span class="eyebrow">Nivel 8 · La Bombonera</span>
+    <h2 id="pen-title">Patealo como Cavani</h2>
+    <p class="lead">Pateá la bochini lejos del gorila.</p>
+    <div class="cancha" id="cancha">
+      <div class="tribuna"><span>LA BOMBONERA</span></div>
+      <div class="arco"><div class="arquero" id="arquero"></div><div class="mira" id="mira"></div></div>
+      <div class="punto"></div>
+      <div class="pelota" id="pelota"></div>
+      <p class="relato" id="pen-bubble" hidden></p>
+    </div>
+    <p class="money" id="pen-score">BOCA 0 · GORILAS 0</p>
+    <button class="btn oro" id="pen-kick" type="button">⚽ PATEAR</button>
+    <div class="col" id="pen-res" hidden>
+      <div id="pen-photo"></div>
+      <p class="sticker">BOKEEE BOKE BOKE</p>
+      <p class="lead">Mientras tanto, en la soga del Masi se secan sus tangas de la suerte:</p>
+      <div class="tendedero">
+        <figure class="colgado"><img src="fotos/tanga-boca.webp" alt="La tanga azul del Masi con el escudo de Boca"><figcaption>la de ver los partidos de Boquita</figcaption></figure>
+        <figure class="colgado"><img src="fotos/tanga-peronista.jpg" alt="La tanga negra del Masi que dice soy una groncha peronista"><figcaption>la de ir a la plaza con los pibes</figcaption></figure>
+      </div>
+      <button class="btn" id="pen-next" type="button">A JUGAR AL CS →</button>
+    </div>
+  </section>
+
+  <!-- LA LLAMADA -->
+  <section class="screen dark" id="s-call" hidden>
+    <span class="eyebrow">Nivel 4 · La llamada</span>
+    <h2 id="call-title">Suena el Discord</h2>
+    <p class="lead">Atendé.</p>
+    <div class="llamada" id="llamada">
+      <div class="call-ring" id="call-ring">
+        <div class="call-avatar" role="img" aria-label="Martulina, con la foto del dbdito de perfil"></div>
+        <b class="call-name">Martulina</b>
+        <span class="call-sub">Llamada entrante…</span>
+        <div class="call-acts">
+          <button class="call-btn no" id="call-no" type="button" aria-label="Rechazar">✕</button>
+          <button class="call-btn si" id="call-si" type="button" aria-label="Atender">✆</button>
+        </div>
+      </div>
+      <div class="call-en" id="call-en" hidden>
+        <img class="call-grande" src="fotos/dbdito.png" alt="El dbdito preguntando: ¿sale dbdito?">
+      </div>
+      <div class="call-chat" id="call-chat" hidden>
+        <p id="msg-dbdito" hidden><b class="n1">Martulina</b>¿sale dbdito?</p>
+        <p id="msg-masi" hidden><b class="n2">Chadberto Gagandez☭♿</b>de una bebeta</p>
+      </div>
+      <p class="bubble" id="call-bubble" hidden></p>
+    </div>
+    <button class="btn" id="call-next" type="button" hidden>A JUGAR DBD →</button>
+  </section>
+
+  <!-- 8 EL CS -->
+  <section class="screen dark" id="s-cs" hidden>
+    <span class="eyebrow">Nivel 9 · El CS</span>
+    <h2 id="cs-title">Chadberto Gagandez☭♿ entra al server</h2>
+    <p class="lead" id="cs-lead">Volale la gorra a los terroristas.</p>
+    <div class="arena" id="arena">
+      <div class="player" id="player"><span class="tag">Chadberto Gagandez☭♿ · 100 HP</span><img src="fotos/masi-cs.jpg" alt="El Masi apuntando con un rifle de juguete" draggable="false"></div>
+      <svg class="tracer" id="tracer" aria-hidden="true"></svg>
+      <div class="killfeed" id="killfeed"></div>
+      <p class="arena-msg" id="arena-msg">TOCÁ PARA ARRANCAR LA RONDA</p>
+    </div>
+    <p class="money" id="cs-score">0 / 12 bajas</p>
+    <div class="col" id="cs-res" hidden>
+      <p class="sticker rojo">el Masi se partió una banda de muñecos, pero le volaron la gorra, se tilteó y rompió la PC</p>
+      <table class="score">
+        <thead><tr><th>Jugador</th><th>K</th><th>D</th></tr></thead>
+        <tbody>
+          <tr><td>★ Chadberto Gagandez☭♿ (MVP)</td><td>12</td><td>1</td></tr>
+          <tr><td>jeffrey wasker</td><td>0</td><td>4</td></tr>
+          <tr><td>un random de 12 años</td><td>1</td><td>11</td></tr>
+        </tbody>
+      </table>
+      <div class="chat" id="cs-chat"></div>
+      <p class="small">Daños: la notebook lecheadita del Masi.</p>
+      <button class="btn" id="cs-next" type="button">ME RE TILTEÉ… →</button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen kawaii" id="s-final" hidden>
+    <h1>FELIZ CUMPLE MASI <span class="corazon">♡</span></h1>
+    <p class="kao">(づ｡◕‿‿◕｡)づ uwu ✧ 7w7 ✧ ewe</p>
+    <div id="final-photo"></div>
+    <div class="kukometro">
+      <div class="kuko-head">KUKÓMETRO ✧</div>
+      <div class="kuko-bar"><span id="kuko-bar"></span></div>
+      <p class="kuko-num"><b id="kuko-pct">0%</b> · <span id="kuko-rango"></span></p>
+      <ul class="kuko-stats" id="kuko-stats"></ul>
+    </div>
+    <p class="final-msg">¡Feliz cumple, Masi! Sos el más chad de todo Negrochea. Te quiero mucho y me hacés reír una bandubi. Gracias por no fajarme cuando te trolleo los games. A pesar de tener la envidia del pene, deseo mucho que nunca te falten las negras ricas, los bellos pies, los buenos amigos, la felicidad, los jueguitos y el goce. Te mando un abrazo muy fuerte y ojalá se cumplan todos tus sueños. Tqm &lt;3 ❤️ (づ｡◕‿‿◕｡)づ (≧◡≦) OwO</p>
+    <p class="signed">Con mucho cariño, Martulina :3</p>
+    <div><button class="btn alt" id="btn-again" type="button">OTRA VEZ, KUMPLAÑERO ♡</button></div>
+  </section>
+</div>
+<div id="lluvia" aria-hidden="true"></div>
+<div class="carga" id="carga" hidden><div class="carga-cara"></div><div class="carga-puntos"><span></span><span></span><span></span></div></div>
+
+<script>
+/* ===================== Utilidades ===================== */
+const $ = s => document.querySelector(s);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = getComputedStyle(document.documentElement);
+const tok = n => css.getPropertyValue(n).trim();
+const rand = (a, b) => a + Math.random() * (b - a);
+let current = "s-start";
+const STOPS = {};
+
+/* Temporizadores de los niveles: show() los cancela todos al cambiar o repetir nivel, así nada queda colgado */
+const timeouts = new Set(), intervals = new Set();
+function T(fn, ms) { const id = window["set" + "Timeout"](() => { timeouts.delete(id); fn(); }, ms); timeouts.add(id); return id; }
+function TI(fn, ms) { const id = window["set" + "Interval"](fn, ms); intervals.add(id); return id; }
+function limpiarTimers() { timeouts.forEach(clearTimeout); intervals.forEach(clearInterval); timeouts.clear(); intervals.clear(); }
+
+/* Orden de los niveles: el número del cartel y del "Nivel N ·" sale de acá solo */
+const ORDEN = ["s-previa", "s-gym", "s-cctv", "s-call", "s-dbd", "s-salida", "s-aur", "s-psi", "s-parcial", "s-peron", "s-tiktok", "s-asado", "s-pen", "s-cs"];
+/* Lo que hizo el jugador, para el kukómetro del final */
+const STATS = { repes: 0, vasos: 0, goles: 0, bajas: 0, auricas: 0, bombazos: 0, salteados: 0 };
+function resetStats() { for (const k in STATS) STATS[k] = 0; }
+
+/* Pantallita de carga entre niveles: mientras está, los niveles con reloj esperan (cargaHasta) */
+let cargaHasta = 0;
+function pantallaCarga() {
+  const c = $("#carga");
+  c.hidden = false; cargaHasta = performance.now() + 1700;
+  T(() => { c.hidden = true; }, 1700);
+}
+
+function show(id, label) {
+  const anterior = current;
+  if (STOPS[current]) STOPS[current]();
+  limpiarTimers();
+  $("#carga").hidden = true; cargaHasta = 0;
+  $("#lluvia").replaceChildren();
+  current = id;
+  if (id !== anterior && (ORDEN.includes(id) || id === "s-final")) pantallaCarga();
+  document.querySelectorAll(".screen").forEach(s => s.hidden = s.id !== id);
+  document.body.classList.toggle("kawaii-bg", id === "s-final");
+  const n = ORDEN.indexOf(id);
+  if (n >= 0) {
+    label = "NIVEL " + (n + 1) + "/" + ORDEN.length;
+    const eb = document.querySelector("#" + id + " .eyebrow");
+    if (eb) eb.textContent = eb.textContent.replace(/^Nivel \d+/, "Nivel " + (n + 1));
+  }
+  $("#nav").hidden = !(n >= 0 || id === "s-final");
+  $("#nav-next").hidden = id === "s-final";
+  if (label) $("#hud-level").textContent = label;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+}
+function pic(src, alt) {
+  const i = new Image(); i.src = src; i.alt = alt || "";
+  i.onerror = () => { const d = document.createElement("div"); d.className = "ph"; d.textContent = "falta la foto " + src.replace("fotos/", ""); i.replaceWith(d); };
+  return i;
+}
+function polaroid(src, alt, cap) {
+  const f = document.createElement("figure"); f.className = "polaroid"; f.append(pic(src, alt));
+  if (cap) { const c = document.createElement("figcaption"); c.textContent = cap; f.append(c); }
+  return f;
+}
+function pair(box, list) {
+  box.replaceChildren(...list.map(src => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Ver foto en grande");
+    b.append(pic(src)); b.addEventListener("click", () => zoom(src)); return b;
+  }));
+}
+function zoom(src) { const lb = $("#lightbox"); lb.querySelector("img").src = src; lb.hidden = false; lb.focus(); }
+$("#lightbox").addEventListener("click", () => $("#lightbox").hidden = true);
+addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").hidden = true; });
+function hiDPI(c, w, h) { const d = devicePixelRatio || 1; c.width = w * d; c.height = h * d; const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); return x; }
+function bump(el, cls = "hit") { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ===================== Sonido (sintetizado) ===================== */
+let actx, soundOn = true, noiseBuf;
+function audio() {
+  if (!soundOn) return null;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+  } catch (e) { return null; }
+  return actx;
+}
+function env(g, t, vol, dur) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+function tone(freq, at, dur, type = "square", vol = .07, to) {
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  env(g, t, vol, dur); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+function noise(at, dur, vol, type = "highpass", freq = 6000, toFreq) {
+  const c = audio(); if (!c) return;
+  if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const t = c.currentTime + at, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = noiseBuf; f.type = type; f.frequency.setValueAtTime(freq, t);
+  if (toFreq) f.frequency.exponentialRampToValueAtTime(toFreq, t + dur);
+  env(g, t, vol, dur); s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + .05);
+}
+const sfx = {
+  start() { [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * .08, .18)); },
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .25, "square", .06)); },
+  pop() { tone(660, 0, .08, "triangle", .1); tone(990, .05, .12, "triangle", .08); },
+  beep() { tone(1200, 0, .08, "square", .05); tone(1200, .15, .08, "square", .05); tone(1600, .3, .2, "square", .05); },
+  buzz() { tone(140, 0, .4, "sawtooth", .1); tone(100, .12, .4, "sawtooth", .1); },
+  grunt() { tone(rand(95, 125), 0, .13, "sawtooth", .08, 70); noise(0, .07, .07, "lowpass", 700); },
+  ding() { tone(1568, 0, .12, "triangle", .09); tone(2093, .08, .2, "triangle", .08); },
+  great() { [1047, 1568, 2093].forEach((f, i) => tone(f, i * .05, .15, "square", .05)); },
+  good() { tone(880, 0, .14, "square", .05); },
+  boom() { noise(0, .9, .45, "lowpass", 900, 70); tone(120, 0, .6, "sawtooth", .12, 30); },
+  coin() { tone(1319, 0, .07, "square", .05); tone(1976, .06, .18, "square", .05); },
+  whoosh() { noise(0, .25, .12, "bandpass", 600, 3000); },
+  kick(at = 0, v = .55) { tone(150, at, .32, "sine", v, 42); },
+  bombo() { sfx.kick(0, .85); noise(0, .14, .18, "lowpass", 450); },
+  kickball() { tone(220, 0, .08, "sine", .35, 90); noise(0, .05, .2, "lowpass", 1500); },
+  crowd() { noise(0, 1.8, .22, "bandpass", 800, 450); noise(.1, 1.5, .12, "bandpass", 1600, 900); },
+  whistle() { for (let i = 0; i < 6; i++) tone(2700 + (i % 2) * 180, i * .05, .06, "sine", .06); },
+  oaa() { tone(196, 0, .6, "sawtooth", .12, 150); tone(294, .03, .6, "square", .06, 220); noise(0, .4, .1, "lowpass", 900); },
+  growl() { tone(85, 0, 1.8, "sawtooth", .07, 150); noise(0, 1.8, .1, "lowpass", 320); },
+  crash() { tone(70, 0, .35, "square", .18, 35); noise(0, .45, .5, "highpass", 2500, 600); noise(.06, .9, .3, "bandpass", 4200, 1500); },
+  heli() { for (let i = 0; i < 18; i++) noise(i * .075, .05, .2, "lowpass", 420); },
+  shot() { noise(0, .14, .35, "lowpass", 2600, 300); tone(170, 0, .08, "square", .08, 60); },
+  awp() { noise(0, .6, .55, "lowpass", 1900, 90); tone(90, 0, .45, "sawtooth", .15, 30); },
+  song() {
+    const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880, C6 = 1046.5, b = .3;
+    const seq = [[G5, .5], [G5, .5], [C6, 1.5], [G5, .5], [A5, 1], [G5, 1], [E5, 2], [F5, .5], [F5, .5], [A5, 1.5], [F5, .5], [G5, 1], [E5, 1], [C5, 2],
+                 [E5, .5], [G5, .5], [C6, 1], [A5, 1], [G5, 1], [E5, .5], [D5, .5], [C5, 3]];
+    let t = 0;
+    seq.forEach(([f, d]) => { tone(f, t, d * b * .95, "triangle", .12); tone(f / 2, t, d * b * .9, "sine", .05); t += d * b; });
+  }
+};
+
+/* ===================== Confeti azul y oro ===================== */
+const cv = $("#confetti"), cx = cv.getContext("2d");
+let parts = [], confRunning = false;
+function sizeCanvas() { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", sizeCanvas); sizeCanvas();
+function confetti(n = 90, names = ["--azul", "--oro", "--celeste", "--paper", "--oro"]) {
+  if (reduced) n = Math.round(n / 5);
+  const cols = names.map(tok);
+  for (let i = 0; i < n; i++) parts.push({
+    x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .5, y: innerHeight * .35,
+    vx: (Math.random() - .5) * 14, vy: -Math.random() * 13 - 4, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+    w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, c: cols[i % cols.length]
+  });
+  if (!confRunning) { confRunning = true; requestAnimationFrame(confTick); }
+}
+function confTick() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+  parts = parts.filter(p => p.y < innerHeight + 30);
+  if (parts.length) requestAnimationFrame(confTick); else { confRunning = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* Espacio: repe en el gimnasio, prueba de habilidad en el generador */
+addEventListener("keydown", e => {
+  if (e.code !== "Space" || e.repeat) return;
+  if (current === "s-gym") { e.preventDefault(); rep(); }
+  else if (current === "s-dbd") { e.preventDefault(); scPress(); }
+});
+
+/* ===================== INICIO ===================== */
+const ALIAS = ["Chadberto Gagandez☭♿", "Ryan Gosling", "El Skibidi", "Jeffrey Chadstein", "el más chad de Negrochea"];
+let akaI = 0;
+setInterval(() => {
+  if (current !== "s-start") return;
+  akaI = (akaI + 1) % ALIAS.length; const b = $("#aka"); b.textContent = ALIAS[akaI]; bump(b, "swap");
+}, 1800);
+$("#btn-play").addEventListener("click", () => { audio(); sfx.start(); resetStats(); previaStart(); });
+
+/* ===================== 1 GIMNASIO ===================== */
+const PUMP_MAX = 30;
+const GYM_TXT = [[0, "flaco de psicología, pura teoría"], [8, "se le marca la venita"], [16, "ya no le entra la remera"], [24, "ya le dicen Ryan Gosling"]];
+let pump = 0, gymDone = false, lastRep = 0, gymRaf = 0, gymLast = 0;
+function gymStart() {
+  show("s-gym", "NIVEL 1/9");
+  pump = 0; gymDone = false;
+  $("#gym-title").textContent = "Poné mamado al Masi";
+  $("#gym-rep").hidden = false; $("#gym-done").hidden = true; $("#gym-next").hidden = true;
+  gymRender();
+  cancelAnimationFrame(gymRaf); gymLast = performance.now(); gymRaf = requestAnimationFrame(gymTick);
+}
+function gymTick(t) {
+  const dt = Math.min(.05, (t - gymLast) / 1000); gymLast = t;
+  if (!gymDone && pump > 0 && t - lastRep > 450) { pump = Math.max(0, pump - dt * 3); gymRender(); }
+  if (!gymDone) gymRaf = requestAnimationFrame(gymTick);
+}
+STOPS["s-gym"] = () => { cancelAnimationFrame(gymRaf); gymRaf = 0; };
+function gymRender() {
+  const p = pump / PUMP_MAX;
+  $("#gym-pump").style.opacity = p;
+  $("#gym-bar").style.width = (p * 100) + "%";
+  $("#gym-count").textContent = Math.floor(pump) + " / " + PUMP_MAX + " repes";
+  if (gymDone) return;
+  let txt = GYM_TXT[0][1];
+  for (const [n, s] of GYM_TXT) if (pump >= n) txt = s;
+  const b = $("#gym-bubble"); if (b.textContent !== txt) b.textContent = txt;
+}
+function rep() {
+  if (gymDone || current !== "s-gym") return;
+  audio(); pump = Math.min(PUMP_MAX, pump + 1); STATS.repes++; lastRep = performance.now();
+  sfx.grunt(); bump($("#gym-rep")); gymRender();
+  if (pump >= PUMP_MAX) gymWin();
+}
+function gymWin() {
+  gymDone = true; cancelAnimationFrame(gymRaf); gymRender();
+  $("#gym-bubble").textContent = "Chadberto Gagandez";
+  $("#gym-title").textContent = "Quedó mamadísimo";
+  $("#gym-rep").hidden = true; $("#gym-done").hidden = false; $("#gym-next").hidden = false;
+  sfx.win(); confetti(150);
+}
+$("#gym-rep").addEventListener("pointerdown", e => { e.preventDefault(); rep(); });
+$("#gym-rep").addEventListener("click", e => { if (e.detail === 0) rep(); });
+$("#gym-next").addEventListener("click", cctvStart);
+
+/* ===================== 2 CÁMARA DE SEGURIDAD ===================== */
+let cctvDone = false;
+function cctvStart() {
+  show("s-cctv", "NIVEL 2/9");
+  cctvDone = false;
+  $("#cctv-title").textContent = "Marcá al sospechoso";
+  $("#cctv-lock").hidden = true; $("#cctv-bubble").hidden = true; $("#cctv-res").hidden = true;
+}
+function cctvSay(txt) { const b = $("#cctv-bubble"); b.textContent = txt; b.hidden = false; bump(b, "x"); }
+$("#sus-a").addEventListener("click", () => { if (cctvDone) return; audio(); sfx.buzz(); cctvSay("ese no, ese le hace de campana"); });
+$("#sus-b").addEventListener("click", () => {
+  if (cctvDone) return; cctvDone = true; audio();
+  $("#cctv-lock").hidden = false; sfx.beep(); cctvSay("sospechoso identificado");
+  $("#cctv-title").textContent = "Lo tenemos";
+  T(() => {
+    pair($("#cctv-pair"), ["fotos/camara-1.jpg", "fotos/camara-2.jpg"]);
+    $("#cctv-res").hidden = false; sfx.pop(); confetti(60);
+    $("#cctv-res").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, 1100);
+});
+$("#cctv-next").addEventListener("click", callStart);
+
+/* ===================== 3 EL GENERADOR (pruebas de habilidad) ===================== */
+const dc = $("#dbd-cv"), dx = hiDPI(dc, 260, 260);
+const DB = { R: 92, SPEED: 200, GREAT: 14, GOOD: 50 };
+let gen = 0, sc = null, scNext = 0, dbdRaf = 0, dbdDone = false, flash = null;
+const rad = deg => (deg - 90) * Math.PI / 180;
+function dbdStart() {
+  show("s-dbd", "NIVEL 3/9");
+  gen = 0; sc = null; dbdDone = false; flash = null; scNext = Math.max(performance.now(), cargaHasta) + 1800;
+  $("#dbd-title").textContent = "A ver esas horas de gordito DbD, demuéstrelo badre";
+  $("#dbd-play").hidden = false; $("#dbd-res").hidden = true;
+  $("#dbd-msg").textContent = "Esperá el aviso…"; dbdBar();
+  cancelAnimationFrame(dbdRaf); dbdRaf = requestAnimationFrame(dbdLoop);
+}
+STOPS["s-dbd"] = () => { cancelAnimationFrame(dbdRaf); dbdRaf = 0; };
+function dbdLoop(t) {
+  if (!dbdDone) {
+    if (!sc && t >= scNext) { sc = { start: t + 800, zone: rand(110, 280) }; sfx.ding(); $("#dbd-msg").textContent = "¡Prueba de habilidad!"; }
+    if (sc && t > sc.start && (t - sc.start) / 1000 * DB.SPEED > sc.zone + DB.GOOD + 8) scResult("fail", t);
+  }
+  dbdDraw(t);
+  dbdRaf = requestAnimationFrame(dbdLoop);
+}
+function scPress() {
+  if (dbdDone || !sc) return;
+  audio(); const t = performance.now();
+  if (t < sc.start) return;
+  const d = (t - sc.start) / 1000 * DB.SPEED - sc.zone;
+  scResult(d >= 0 && d <= DB.GREAT ? "great" : d >= 0 && d <= DB.GOOD ? "good" : "fail", t);
+}
+function scResult(r, t) {
+  sc = null; scNext = t + rand(1800, 2800);
+  if (r === "great") { gen += 34; sfx.great(); flash = { txt: "¡ALTO!", c: tok("--oro"), until: t + 700 }; $("#dbd-msg").textContent = "¡Fuaaa, qué manija! Se nota que no salís de tu casa."; }
+  else if (r === "good") { gen += 22; sfx.good(); flash = { txt: "OAAAA", c: tok("--paper"), until: t + 700 }; $("#dbd-msg").textContent = "Piola, zafaste."; }
+  else { gen = Math.max(0, gen - 15); sfx.boom(); flash = { txt: "¡PUM!", c: tok("--rojo"), until: t + 800 }; $("#dbd-msg").textContent = "¡Reventó el gen! Ya sabe dónde estás, gil."; bump($("#skill"), "shake"); }
+  gen = Math.min(100, gen); dbdBar();
+  if (gen >= 100) dbdWin();
+}
+function dbdBar() { $("#dbd-bar").style.width = gen + "%"; $("#dbd-pct").textContent = "Generador: " + Math.round(gen) + "%"; }
+function dbdDraw(t) {
+  const W = 260, c = W / 2, night = tok("--night"), paper = tok("--paper");
+  dx.fillStyle = night; dx.fillRect(0, 0, W, W);
+  dx.lineWidth = 3; dx.strokeStyle = "rgba(255,253,244,.35)";
+  dx.beginPath(); dx.arc(c, c, DB.R, 0, Math.PI * 2); dx.stroke();
+  if (sc) {
+    dx.lineWidth = 16; dx.strokeStyle = paper;
+    dx.beginPath(); dx.arc(c, c, DB.R, rad(sc.zone), rad(sc.zone + DB.GOOD)); dx.stroke();
+    dx.lineWidth = 9; dx.strokeStyle = night;
+    dx.beginPath(); dx.arc(c, c, DB.R, rad(sc.zone + DB.GREAT), rad(sc.zone + DB.GOOD - 1.5)); dx.stroke();
+    const a = t < sc.start ? 0 : (t - sc.start) / 1000 * DB.SPEED;
+    dx.lineWidth = 4; dx.lineCap = "round"; dx.strokeStyle = tok("--rojo");
+    dx.beginPath(); dx.moveTo(c, c); dx.lineTo(c + Math.cos(rad(a)) * (DB.R + 12), c + Math.sin(rad(a)) * (DB.R + 12)); dx.stroke();
+  }
+  dx.textAlign = "center"; dx.textBaseline = "middle";
+  if (flash && t < flash.until) { dx.fillStyle = flash.c; dx.font = "800 30px Rubik, sans-serif"; dx.fillText(flash.txt, c, c); }
+  else if (dbdDone) { dx.fillStyle = tok("--oro"); dx.font = "800 24px Rubik, sans-serif"; dx.fillText("REPARADO", c, c); }
+  else if (!sc) { dx.fillStyle = "rgba(255,253,244,.55)"; dx.font = "700 15px Rubik, sans-serif"; dx.fillText("reparando…", c, c); }
+}
+function dbdWin() {
+  dbdDone = true;
+  $("#dbd-title").textContent = "¡Genio de re mierda!";
+  $("#dbd-msg").textContent = "¡GENERADOR REPARADO! OAAAA";
+  /* Festejo largo antes de mostrar a Chad */
+  sfx.win(); confetti(160);
+  T(() => { if (current === "s-dbd") { sfx.great(); confetti(140); } }, 900);
+  T(() => { if (current === "s-dbd") { sfx.win(); confetti(180); } }, 1800);
+  T(() => {
+    if (current !== "s-dbd") return;
+    $("#dbd-play").hidden = true; $("#dbd-res").hidden = false;
+    $("#dbd-photo").replaceChildren(
+      polaroid("fotos/masi-llamada.png", "El Masi con auriculares y anteojos, haciendo trompita", "pues chad, no?"),
+      polaroid("fotos/skibidipapu.jpg", "El Masi con la camiseta 23 de los Lakers; al lado, la notificación de Steam: El skibidipapu está jugando a Dead by Daylight", "El skibidipapu está jugando a Dead by Daylight"));
+    $("#dbd-res").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    sfx.pop();
+  }, 3200);
+}
+$("#skill").addEventListener("pointerdown", e => { e.preventDefault(); scPress(); });
+$("#dbd-next").addEventListener("click", salidaStart);
+
+/* ===================== 4 CÉLULAS ÁURICAS ===================== */
+const CLAUDETTE_SVG = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="74" rx="54" ry="58" fill="#24150e"/>
+  <circle cx="148" cy="34" r="22" fill="#24150e"/>
+  <path d="M36 300 L46 192 Q52 150 100 146 Q148 150 154 192 L164 300 Z" fill="#c25f78" stroke="#0d1530" stroke-width="4"/>
+  <path d="M74 150 L100 178 L126 150" fill="none" stroke="#0d1530" stroke-width="4"/>
+  <rect x="88" y="120" width="24" height="32" fill="#5e3720" stroke="#0d1530" stroke-width="4"/>
+  <ellipse cx="100" cy="88" rx="40" ry="46" fill="#6e4127" stroke="#0d1530" stroke-width="4"/>
+  <path d="M58 76 Q66 32 100 34 Q138 36 143 78 Q124 56 100 58 Q78 60 58 76Z" fill="#24150e"/>
+  <rect x="65" y="80" width="30" height="21" rx="7" fill="rgba(255,255,255,.22)" stroke="#0d1530" stroke-width="4"/>
+  <rect x="105" y="80" width="30" height="21" rx="7" fill="rgba(255,255,255,.22)" stroke="#0d1530" stroke-width="4"/>
+  <path d="M95 89 H105" stroke="#0d1530" stroke-width="4"/>
+  <circle cx="80" cy="91" r="3.5" fill="#0d1530"/><circle cx="120" cy="91" r="3.5" fill="#0d1530"/>
+  <path d="M84 114 Q100 126 116 114" fill="none" stroke="#0d1530" stroke-width="4" stroke-linecap="round"/>
+  <rect x="76" y="206" width="48" height="36" rx="6" fill="#fff" stroke="#0d1530" stroke-width="4"/>
+  <path d="M100 214 V234 M90 224 H110" stroke="#d61f2c" stroke-width="7"/>
+</svg>`;
+const CLAU_DICE = ["ay gracias papi", "ay siii en la colita papimasi OwO", "con esto me compro toda Negrochea", "Masi me piolo", "ahora sí estoy re empilchada mal gato"];
+const AC_GOAL = 5000, AC_STEP = 250;
+let cells = 0, aurDone = false;
+/* Usa fotos/claudette.jpg; si no carga, queda el dibujo */
+(function () {
+  $("#clau").innerHTML = CLAUDETTE_SVG;
+  const im = new Image(); im.alt = "";
+  im.onload = () => $("#clau").replaceChildren(im);
+  im.src = "fotos/claudette.jpg";
+})();
+function aurStart() {
+  show("s-aur", "NIVEL 4/9");
+  cells = 0; aurDone = false;
+  $("#shop").querySelectorAll(".cell, .bubble").forEach(n => n.remove());
+  $("#aur-money").textContent = "0 AC";
+  $("#aur-done").hidden = true; $("#aur-next").hidden = true;
+}
+function throwCell() {
+  audio();
+  const st = $("#shop"), W = st.clientWidth, H = st.clientHeight;
+  const el = document.createElement("div"); el.className = "cell"; el.textContent = "AC"; st.append(el);
+  const px = W * rand(.3, .62), py = H * rand(.2, .55), ex = px + rand(-40, 40), ey = H - 44 - rand(0, 30);
+  const frames = [
+    { transform: `translate(${W / 2 - 19}px, ${H + 10}px) rotate(0deg)` },
+    { transform: `translate(${px}px, ${py}px) rotate(${rand(-200, 200)}deg)`, offset: .4 },
+    { transform: `translate(${ex}px, ${ey}px) rotate(${rand(-90, 90)}deg)` }
+  ];
+  if (el.animate && !reduced) el.animate(frames, { duration: 1300, easing: "ease-out", fill: "forwards" });
+  else el.style.transform = frames[2].transform;
+  const all = st.querySelectorAll(".cell"); if (all.length > 40) all[0].remove();
+  sfx.whoosh(); T(sfx.coin, 280);
+  cells += AC_STEP; STATS.auricas += AC_STEP;
+  $("#aur-money").textContent = cells.toLocaleString("es-AR") + " AC";
+  if ((cells / AC_STEP) % 4 === 0 && !aurDone) {
+    st.querySelectorAll(".bubble").forEach(n => n.remove());
+    const b = document.createElement("p"); b.className = "bubble"; b.textContent = CLAU_DICE[(cells / AC_STEP / 4 - 1) % CLAU_DICE.length]; st.append(b);
+  }
+  if (cells >= AC_GOAL && !aurDone) {
+    aurDone = true;
+    T(() => { confetti(150, ["--oro", "--paper", "--oro", "--celeste"]); sfx.win(); $("#aur-done").hidden = false; $("#aur-next").hidden = false; }, 700);
+  }
+}
+$("#clau").addEventListener("pointerdown", e => { e.preventDefault(); throwCell(); });
+$("#clau").addEventListener("click", e => { if (e.detail === 0) throwCell(); });
+$("#aur-next").addEventListener("click", psiStart);
+
+/* ===================== 5 CONSULTORIO ===================== */
+const LAMINAS = [
+  ["una mariposa", "mi vieja", "la foto de Perón en la cocina", "un pie"],
+  ["dos osos chocando las manos", "Claudette", "el escudo de Boca", "un pie"],
+  ["un pie", "un pie lindo", "un pie con las uñas pintadas", "dos pies"]
+];
+const RESP = ["exacto: un pie. muy lindo pie", "bien, vamos progresando", "ahora sí nos entendemos"];
+const bx = hiDPI($("#blot"), 300, 220);
+let lam = 0;
+function drawBlot() {
+  const W = 300, H = 220;
+  bx.fillStyle = "#fff"; bx.fillRect(0, 0, W, H);
+  bx.fillStyle = tok("--ink");
+  const blob = (x, y, rx, ry, r) => { bx.beginPath(); bx.ellipse(x, y, rx, ry, r, 0, Math.PI * 2); bx.fill(); };
+  blob(W / 2, H / 2, rand(10, 18), rand(50, 80), 0);
+  for (let i = 0; i < 16; i++) {
+    const x = W / 2 - rand(0, 100), y = rand(30, 190), rx = rand(7, 26), ry = rand(6, 22), r = rand(0, Math.PI);
+    blob(x, y, rx, ry, r); blob(W - x, y, rx, ry, -r);
+  }
+}
+function psiStart() { show("s-psi", "NIVEL 5/9"); lam = 0; $("#psi-play").hidden = false; $("#psi-res").hidden = true; psiLamina(); }
+function psiLamina() {
+  drawBlot();
+  $("#psi-bubble").textContent = lam === 0 ? "contame, ¿qué ves en esta mancha?" : "¿y en esta?";
+  $("#psi-count").textContent = "Lámina " + (lam + 1) + " de " + LAMINAS.length;
+  const opts = [...LAMINAS[lam]].sort(() => Math.random() - .5);
+  $("#psi-opts").replaceChildren(...opts.map(o => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o;
+    b.addEventListener("click", () => psiAnswer(o)); return b;
+  }));
+}
+function psiAnswer(o) {
+  audio();
+  document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  const pie = o.includes("pie");
+  $("#psi-bubble").textContent = pie ? RESP[lam] : "mmm no. eso es un pie";
+  pie ? sfx.pop() : sfx.buzz();
+  T(() => {
+    if (current !== "s-psi") return;
+    lam++;
+    if (lam < LAMINAS.length) psiLamina();
+    else { $("#psi-play").hidden = true; $("#psi-res").hidden = false; sfx.win(); confetti(120); }
+  }, 1500);
+}
+$("#psi-next").addEventListener("click", parcialStart);
+
+/* ===================== 6 UNIDOS Y ORGANIZADOS ===================== */
+$("#bombo").innerHTML = `<svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="15" y="30" width="140" height="90" fill="${tok("--azul")}" stroke="${tok("--ink")}" stroke-width="4"/>
+  <rect x="15" y="62" width="140" height="26" fill="${tok("--oro")}"/>
+  <path d="M15 34 L38 116 L61 34 L84 116 L107 34 L130 116 L153 34" fill="none" stroke="${tok("--paper")}" stroke-width="3"/>
+  <ellipse cx="85" cy="120" rx="70" ry="18" fill="${tok("--azul")}" stroke="${tok("--ink")}" stroke-width="4"/>
+  <ellipse cx="85" cy="30" rx="70" ry="18" fill="${tok("--paper")}" stroke="${tok("--ink")}" stroke-width="4"/>
+  <rect x="120" y="0" width="8" height="34" rx="3" fill="${tok("--wood")}" stroke="${tok("--ink")}" stroke-width="3" transform="rotate(30 124 30)"/>
+  <circle cx="116" cy="4" r="9" fill="${tok("--paper")}" stroke="${tok("--ink")}" stroke-width="3"/>
+</svg>`;
+const COMPAS_GOAL = 40;
+const BANNERS = [[10, "NÉSTOR VIVE"], [20, "VAMOS A VOLVER"], [30, "LA PATRIA ES EL OTRO"], [40, "CRISTINA CONDUCCIÓN"]];
+const COMPA_TIPOS = ["flag", "boca", "✌", "CFK", "flag", "NK", "boca", "PJ"];
+let compas = 0;
+/* La canción: si existe musica/ya-de-bebe.mp3 suena en este nivel */
+const cancion = new Audio("musica/ya-de-bebe.mp3");
+cancion.loop = true; cancion.preload = "none";
+let cancionOk = false;
+fetch("musica/ya-de-bebe.mp3", { method: "HEAD" }).then(r => {
+  cancionOk = r.ok; $("#cancion-msg").hidden = !r.ok;
+  if (r.ok && current === "s-peron") cancionPlay();
+}).catch(() => {});
+function cancionPlay() { if (soundOn && cancionOk) cancion.play().catch(() => {}); }
+STOPS["s-peron"] = () => cancion.pause();
+let fase = "llenar", gorilaHits = 0;
+/* El gorila grita una vez; después cada canto lo grita un kumpañero distinto de la plaza */
+const CANTOS = ["¡gorila, gorila!", "¡que se vaya, que se vaya!", "¡y ya lo ve, y ya lo ve, el que no salta es un inglés!", "¡la patria no se vende!", "¡andá a cagar, peluca!", "¡vamos a volver!", "¡y ya lo ve, se va en el helicóptero!"];
+const GOLPES_GORILA = 10;
+let ultimoKumpa = null;
+function cantoDeKumpa(txt) {
+  const cs = [...$("#plaza").querySelectorAll(".compa")].filter(c => c !== ultimoKumpa);
+  const c = cs[Math.floor(Math.random() * cs.length)]; ultimoKumpa = c;
+  const l = Math.min(78, Math.max(22, parseFloat(c.style.left))), t = parseFloat(c.style.top);
+  plazaSay(txt, l, Math.max(4, t - 30)); bump(c, "grita");
+}
+function peronStart() {
+  show("s-peron", "NIVEL 6/9");
+  compas = 0; fase = "llenar"; gorilaHits = 0;
+  cancion.currentTime = 0; cancionPlay();
+  $("#plaza").querySelectorAll(".compa, .banner, .gorila, .heli, .balcon-cris, .pancho, .bubble").forEach(n => n.remove());
+  $("#plaza-n").textContent = "0 kumpañeros";
+  $("#peron-title").textContent = "Llenale la Plaza de Mayo al Masi";
+  $("#peron-lead").textContent = "Dale al bombo y llená la plaza.";
+  $("#peron-res").hidden = true; $("#bombo").hidden = false;
+}
+function plazaSay(txt, left, top, up) {
+  const plaza = $("#plaza"); plaza.querySelectorAll(".bubble").forEach(n => n.remove());
+  const b = document.createElement("p"); b.className = "bubble" + (up ? " up" : ""); b.textContent = txt;
+  b.style.left = left + "%"; b.style.top = top + "%"; plaza.append(b);
+}
+function entraGorila() {
+  fase = "gorila";
+  $("#peron-title").textContent = "Se coló un gorila en la plaza";
+  $("#peron-lead").textContent = "Bombo hasta que se lo lleve el helicóptero.";
+  const g = new Image(); g.className = "gorila"; g.src = "fotos/milei.jpg"; g.alt = "Milei enojado en el medio de la plaza";
+  $("#plaza").append(g);
+  plazaSay("¡ZURDOS DE MIERDA!", 66, 30); sfx.buzz();
+}
+function golpeGorila() {
+  audio(); sfx.bombo(); bump($("#bombo")); STATS.bombazos++;
+  gorilaHits++;
+  const g = $(".gorila"); g.style.width = (24 - gorilaHits * 1.4) + "%"; bump(g, "shake");
+  cantoDeKumpa(CANTOS[Math.min(CANTOS.length - 1, Math.floor((gorilaHits - 1) * CANTOS.length / GOLPES_GORILA))]);
+  if (gorilaHits >= GOLPES_GORILA) seVaEnHelicoptero();
+}
+function seVaEnHelicoptero() {
+  fase = "heli"; $("#bombo").hidden = true;
+  $("#peron-lead").textContent = "Y ya lo ve, y ya lo ve…";
+  const plaza = $("#plaza"), W = plaza.clientWidth, H = plaza.clientHeight, g = $(".gorila");
+  const gx = W * .74, gy = H * .7;
+  const h = document.createElement("span"); h.className = "heli"; h.textContent = "🚁"; plaza.append(h);
+  /* Despacio: llega el helicóptero, se queda un toque arriba del gorila, lo levanta y se lo lleva */
+  sfx.heli(); const zumbido = TI(() => { if (current === "s-peron") sfx.heli(); }, 1300);
+  const anim = (el, f, d) => el.animate ? el.animate(f, { duration: reduced ? 1 : d, easing: "ease-in-out", fill: "forwards" }) : null;
+  anim(h, [{ transform: `translate(${W + 40}px, -60px)` }, { transform: `translate(${gx - 24}px, ${gy - 70}px)` }], 2600);
+  T(() => { if (current === "s-peron") plazaSay("chau, gorila", 50, 8); }, 2700);
+  T(() => {
+    if (current !== "s-peron") return;
+    anim(h, [{ transform: `translate(${gx - 24}px, ${gy - 70}px)` }, { transform: `translate(-90px, -140px)` }], 3400);
+    anim(g, [{ transform: "translate(0, 0)" }, { transform: `translate(${-gx - 90}px, ${-gy - 70}px) scale(.5) rotate(-30deg)` }], 3400);
+  }, 3600);
+  T(() => { clearInterval(zumbido); if (current === "s-peron") { plaza.querySelectorAll(".bubble").forEach(n => n.remove()); h.remove(); g.remove(); balcon(); } }, 7300);
+}
+function balcon() {
+  fase = "balcon";
+  const plaza = $("#plaza");
+  $("#peron-title").textContent = "Cristina salió al balcón";
+  $("#peron-lead").textContent = "Se fue el gorila y la jefa salió a saludar a la plaza.";
+  const c = new Image(); c.className = "balcon-cris"; c.src = "fotos/cristina-facha-1.webp"; c.alt = "Cristina en el balcón con anteojos pixelados de meme";
+  plaza.append(c);
+  T(() => plazaSay("turn down for what", 50, 42, true), 400);
+  sfx.crowd(); sfx.win(); confetti(200, ["--celeste", "--paper", "--celeste", "--azul", "--oro"]);
+  const p = document.createElement("span"); p.className = "pancho"; p.textContent = "🌭"; plaza.append(p);
+  if (p.animate && !reduced) p.animate([{ transform: "translate(-50%, 0) rotate(0)" }, { transform: `translate(-50%, ${-plaza.clientHeight - 60}px) rotate(720deg)` }], { duration: 2200, easing: "ease-in", fill: "forwards" });
+  T(() => {
+    if (current !== "s-peron") return;
+    pair($("#peron-pair"), ["fotos/boca-peron.jpg", "fotos/boca-lo-invento-peron.jpg"]);
+    $("#peron-res").hidden = false; sfx.pop();
+    $("#peron-res").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, 2800);
+}
+function bombazo() {
+  if (fase === "gorila") return golpeGorila();
+  if (fase !== "llenar" || compas >= COMPAS_GOAL) return;
+  audio(); sfx.bombo(); bump($("#bombo")); STATS.bombazos++;
+  const plaza = $("#plaza");
+  for (let k = 0; k < 2 && compas < COMPAS_GOAL; k++) {
+    compas++;
+    const c = document.createElement("span"), kind = COMPA_TIPOS[compas % COMPA_TIPOS.length];
+    if (kind === "flag" || kind === "boca") c.className = "compa " + kind;
+    else { c.className = "compa" + (kind === "✌" ? "" : " txt"); c.textContent = kind; }
+    c.style.left = rand(5, 95) + "%"; c.style.top = rand(58, 94) + "%";
+    plaza.append(c);
+    const bn = BANNERS.findIndex(([n]) => n === compas);
+    if (bn >= 0) {
+      const b = document.createElement("span"); b.className = "banner" + (bn % 2 ? " alt" : "");
+      b.textContent = BANNERS[bn][1]; b.style.top = (54 + bn * 11) + "%"; plaza.append(b);
+    }
+  }
+  $("#plaza-n").textContent = compas + " kumpañeros";
+  if (compas >= COMPAS_GOAL) { sfx.crowd(); T(() => { if (current === "s-peron") entraGorila(); }, 500); }
+}
+$("#bombo").addEventListener("pointerdown", e => { e.preventDefault(); bombazo(); });
+$("#bombo").addEventListener("click", e => { if (e.detail === 0) bombazo(); });
+$("#peron-next").addEventListener("click", tiktokStart);
+
+/* ===================== 7 EL ASADO ===================== */
+const CHORIS = 9, PUNTO = 3;
+let doraditos = 0;
+/* Las fotos sueltas (polaroids, tele, tendedero) también se agrandan al tocarlas */
+document.querySelectorAll(".polaroid img, .tv img, .colgado img, .parrillero img").forEach(im => im.addEventListener("click", () => zoom(im.src)));
+function asadoStart() {
+  show("s-asado", "NIVEL 7/9");
+  doraditos = 0;
+  $("#asado-title").textContent = "Prendé la parri para los kumpañeros";
+  $("#asado-res").hidden = true;
+  $("#parri").replaceChildren(...Array.from({ length: CHORIS }, (_, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chori"; b.dataset.c = "0";
+    b.setAttribute("aria-label", "Dar vuelta el chori " + (i + 1));
+    b.addEventListener("click", () => {
+      let c = Number(b.dataset.c); if (c >= PUNTO) return;
+      audio(); noise(0, .35, .12, "highpass", 3000); bump(b);
+      b.dataset.c = ++c;
+      if (c === PUNTO) { sfx.pop(); doraditos++; if (doraditos === CHORIS) asadoWin(); }
+    });
+    return b;
+  }));
+}
+function asadoWin() {
+  $("#asado-title").textContent = "Choris listos para la militancia";
+  $("#asado-res").hidden = false; sfx.win(); confetti(150, ["--celeste", "--paper", "--azul", "--oro"]);
+}
+$("#asado-next").addEventListener("click", penStart);
+
+/* ===================== 7 LA BOMBONERA (penales) ===================== */
+$("#arquero").innerHTML = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6 30 L40 52 M114 30 L80 52" stroke="#f2f2f2" stroke-width="14" stroke-linecap="round"/>
+  <path d="M6 30 L40 52 M114 30 L80 52" stroke="${tok("--ink")}" stroke-width="3" fill="none"/>
+  <circle cx="8" cy="28" r="10" fill="${tok("--lime")}" stroke="${tok("--ink")}" stroke-width="3"/>
+  <circle cx="112" cy="28" r="10" fill="${tok("--lime")}" stroke="${tok("--ink")}" stroke-width="3"/>
+  <rect x="38" y="42" width="44" height="46" rx="8" fill="#fff" stroke="${tok("--ink")}" stroke-width="3"/>
+  <path d="M40 80 L80 48" stroke="${tok("--rojo")}" stroke-width="9"/>
+  <rect x="40" y="86" width="40" height="16" fill="${tok("--ink")}"/>
+  <path d="M48 102 V118 M72 102 V118" stroke="#e0b48a" stroke-width="9"/>
+  <circle cx="60" cy="28" r="15" fill="#e0b48a" stroke="${tok("--ink")}" stroke-width="3"/>
+</svg><img class="cara" src="fotos/milei.jpg" alt="Milei de arquero, gritando">`;
+const DIVES = ["translateX(-175%) rotate(-65deg)", "translateX(-50%) translateY(-14%)", "translateX(75%) rotate(65deg)"];
+let goles = 0, penBusy = false, penRaf = 0, aimX = .5, penT0 = 0;
+function penReset() {
+  penBusy = false;
+  $("#arquero").style.transform = "translateX(-50%)";
+  $("#pelota").getAnimations().forEach(a => a.cancel());
+  $("#pen-bubble").hidden = true;
+}
+function penStart() {
+  show("s-pen", "NIVEL 8/9");
+  goles = 0; penReset();
+  $("#pen-title").textContent = "Patealo como Cavani";
+  $("#pen-score").textContent = "BOCA 0 · RIVER 0";
+  $("#pen-kick").hidden = false; $("#pen-res").hidden = true;
+  penT0 = performance.now(); cancelAnimationFrame(penRaf); penRaf = requestAnimationFrame(penLoop);
+}
+function penLoop(t) {
+  if (!penBusy) { aimX = .5 + .5 * Math.sin((t - penT0) / 1000 * 2.7); $("#mira").style.left = (aimX * 100) + "%"; }
+  penRaf = requestAnimationFrame(penLoop);
+}
+STOPS["s-pen"] = () => { cancelAnimationFrame(penRaf); penRaf = 0; };
+function penSay(txt) { const b = $("#pen-bubble"); b.textContent = txt; b.hidden = false; bump(b, "x"); }
+function patear() {
+  if (penBusy || goles >= 3) return;
+  audio(); penBusy = true; sfx.kickball();
+  const zone = aimX < .34 ? 0 : aimX > .66 ? 2 : 1, dive = Math.floor(Math.random() * 3);
+  $("#arquero").style.transform = DIVES[dive];
+  const ball = $("#pelota"), m = $("#mira").getBoundingClientRect(), b = ball.getBoundingClientRect();
+  const mx = (m.left + m.width / 2) - (b.left + b.width / 2), my = (m.top + m.height / 2) - (b.top + b.height / 2);
+  if (ball.animate) ball.animate([{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${mx}px, ${my}px) scale(.6)` }], { duration: 420, easing: "ease-out", fill: "forwards" });
+  const palo = aimX < .05 || aimX > .95;
+  T(() => {
+    if (palo) { penSay("¡AL PALO, LA PUTA MADRE!"); sfx.buzz(); }
+    else if (zone === dive) { penSay("la atajó el gorila, de casualidad"); sfx.buzz(); }
+    else { goles++; STATS.goles++; penSay(goles < 3 ? "¡BOKEEE BOKE BOKE!" : "¡GOOOL! ¡BOKEEE BOKE BOKE!"); sfx.crowd(); confetti(60); }
+    $("#pen-score").textContent = "BOCA " + goles + " · GORILAS 0";
+    if (goles >= 3) {
+      sfx.whistle();
+      T(() => {
+        if (current !== "s-pen") return;
+        $("#pen-title").textContent = "¡Ganó Boca!"; $("#pen-kick").hidden = true; $("#pen-res").hidden = false;
+        $("#pen-photo").replaceChildren(polaroid("fotos/boca.jpg", "El Masi de espaldas con la camiseta de Boca, Cavani 10", "UwU?"));        sfx.win(); confetti(180);
+      }, 1000);
+    } else T(penReset, 1200);
+  }, 440);
+}
+$("#pen-kick").addEventListener("click", patear);
+$("#pen-next").addEventListener("click", csStart);
+
+/* ===================== 8 EL CS ===================== */
+const TERRO_SVG = `<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="38" width="40" height="52" rx="10" fill="#7d6b45" stroke="#0d1530" stroke-width="3"/>
+  <rect x="2" y="44" width="12" height="34" rx="6" fill="#7d6b45" stroke="#0d1530" stroke-width="3"/>
+  <rect x="46" y="44" width="12" height="34" rx="6" fill="#7d6b45" stroke="#0d1530" stroke-width="3"/>
+  <rect x="18" y="58" width="40" height="8" fill="#1b1b1b"/>
+  <rect x="14" y="88" width="12" height="12" fill="#3b3325"/><rect x="34" y="88" width="12" height="12" fill="#3b3325"/>
+  <circle cx="30" cy="22" r="17" fill="#232323" stroke="#0d1530" stroke-width="3"/>
+  <rect x="17" y="17" width="26" height="9" rx="4" fill="#c99a72"/>
+  <circle cx="24" cy="21.5" r="2.2" fill="#0d1530"/><circle cx="36" cy="21.5" r="2.2" fill="#0d1530"/>
+</svg>`;
+const CRATES = [{ l: 42, t: 58, w: 16, h: 20 }, { l: 64, t: 47, w: 14, h: 17 }, { l: 81, t: 64, w: 17, h: 22 }];
+const SPOTS = [...CRATES.map(c => ({ x: c.l + c.w / 2, y: c.t + c.h * .5, open: false })), { x: 57, y: 40, open: true }, { x: 92, y: 46, open: true }, { x: 74, y: 36, open: true }];
+const CS_GOAL = 12;
+const NICK = "Chadberto Gagandez☭♿"; /* el nick de Steam del Masi */
+const CHAT = [
+  ["random de 12 años", false, "ez"],
+  [NICK, false, "mil veces te maté, gil de goma"],
+  ["random de 12 años", false, "y la única que importa la hice yo"],
+  [NICK, false, "LA CONCHA DE TU MADRE PENDEJO DE MIERDA"],
+  ["jeffrey wasker", true, "tranqui kumpa, relajá las nachas"],
+  ["Servidor", false, NICK + " se desconectó (rompió la notebook)"]
+];
+let csOn = false, csKills = 0, csTimer = 0, csEnded = false;
+(function () {
+  const ar = $("#arena");
+  CRATES.forEach(c => { const d = document.createElement("div"); d.className = "crate"; Object.assign(d.style, { left: c.l + "%", top: c.t + "%", width: c.w + "%", height: c.h + "%" }); ar.append(d); });
+})();
+function csStart() {
+  show("s-cs", "NIVEL 9/9");
+  csOn = false; csEnded = false; csKills = 0; clearTimeout(csTimer);
+  $("#arena").querySelectorAll(".terro").forEach(n => n.remove());
+  $("#killfeed").replaceChildren(); $("#tracer").replaceChildren();
+  $("#arena").querySelectorAll(".crack").forEach(n => n.remove()); $("#arena").classList.remove("apagada", "roto", "tilt"); $("#arena-msg").classList.remove("grande");
+  $("#player").classList.remove("dead"); $("#player .tag").textContent = NICK + " · 100 HP";
+  $("#arena-msg").textContent = "TOCÁ PARA ARRANCAR LA RONDA"; $("#arena-msg").hidden = false;
+  $("#cs-title").textContent = "El Masi entra al server";
+  $("#cs-score").textContent = "0 / " + CS_GOAL + " bajas"; $("#cs-res").hidden = true;
+}
+STOPS["s-cs"] = () => { csOn = false; clearTimeout(csTimer); };
+function feed(txt, me) {
+  const f = $("#killfeed"), s = document.createElement("span"); s.textContent = txt; if (me) s.className = "me";
+  f.prepend(s); while (f.children.length > 4) f.lastChild.remove();
+}
+function tracerTo(px, py) {
+  const ar = $("#arena").getBoundingClientRect(), pl = $("#player").getBoundingClientRect(), svg = $("#tracer");
+  const mx = pl.left - ar.left + pl.width * .9, my = pl.top - ar.top + pl.height * .41;
+  svg.setAttribute("viewBox", `0 0 ${ar.width} ${ar.height}`);
+  const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  Object.entries({ x1: mx, y1: my, x2: px, y2: py, stroke: "#ffe27a", "stroke-width": 3, "stroke-linecap": "round" }).forEach(([k, v]) => l.setAttribute(k, v));
+  svg.append(l); T(() => l.remove(), 90);
+}
+function spawn() {
+  if (!csOn) return;
+  const ar = $("#arena"), busy = [...ar.querySelectorAll(".terro:not(.dead)")].map(n => n.dataset.s);
+  const free = SPOTS.map((s, i) => i).filter(i => !busy.includes(String(i)));
+  if (free.length) {
+    const i = free[Math.floor(Math.random() * free.length)], s = SPOTS[i];
+    const t = document.createElement("button"); t.type = "button"; t.className = "terro" + (s.open ? " open" : "");
+    t.dataset.s = i; t.setAttribute("aria-label", "Terro"); t.innerHTML = TERRO_SVG;
+    t.style.left = s.x + "%"; t.style.top = s.y + "%";
+    const life = T(() => t.remove(), Math.max(900, 1600 - csKills * 50));
+    t.addEventListener("pointerdown", e => {
+      e.preventDefault(); e.stopPropagation(); if (!csOn) return;
+      clearTimeout(life);
+      const r = t.getBoundingClientRect(), a = ar.getBoundingClientRect();
+      tracerTo(r.left - a.left + r.width / 2, r.top - a.top + r.height * .25);
+      sfx.shot(); t.classList.add("dead"); T(() => t.remove(), 460);
+      csKills++; STATS.bajas++; feed(NICK + " ⌐╦╦═─ terro" + (Math.random() < .5 ? " (HS)" : ""));
+      $("#cs-score").textContent = csKills + " / " + CS_GOAL + " bajas";
+      if (csKills >= CS_GOAL) csEnd();
+    });
+    ar.append(t);
+  }
+  csTimer = T(spawn, rand(450, 850));
+}
+$("#arena").addEventListener("pointerdown", e => {
+  e.preventDefault(); audio();
+  if (csEnded) return;
+  if (!csOn) { csOn = true; $("#arena-msg").hidden = true; sfx.beep(); csTimer = T(spawn, 600); return; }
+  const a = $("#arena").getBoundingClientRect();
+  tracerTo(e.clientX - a.left, e.clientY - a.top); sfx.shot();
+});
+function csEnd() {
+  csOn = false; csEnded = true; clearTimeout(csTimer);
+  $("#arena").querySelectorAll(".terro:not(.dead)").forEach(n => n.remove());
+  $("#cs-title").textContent = "Ronda ganada… ¿o no?";
+  const ar = $("#arena"), msg = $("#arena-msg");
+  const paso = (ms, fn) => new Promise(r => T(() => { if (current === "s-cs") { fn(); r(); } }, ms));
+  /* Va por partes y despacio, para que se entienda: le vuelan la gorra, se tiltea, rompe la notebook, se apaga */
+  paso(1200, () => {
+    sfx.awp(); bump(ar, "flash");
+    $("#player").classList.add("dead"); $("#player .tag").textContent = NICK + " · 0 HP";
+    feed("un random de 12 años ⌐═══─ " + NICK + " (HS)", true);
+    $("#cs-title").textContent = "Le volaron la gorra";
+    msg.textContent = "UN RANDOM DE 12 AÑOS LE VOLÓ LA GORRA"; msg.hidden = false;
+  })
+    .then(() => paso(2400, () => {
+      $("#cs-title").textContent = "Se está tilteando…";
+      msg.textContent = "se está tilteando… se está tilteando…"; ar.classList.add("tilt"); sfx.growl();
+    }))
+    .then(() => paso(2200, () => { ar.classList.remove("tilt"); $("#cs-title").textContent = "¡Rompió la notebook!"; romperPC(); }))
+    .then(() => paso(3000, () => { msg.classList.remove("grande"); ar.classList.add("apagada"); sfx.buzz(); }))
+    .then(() => paso(1800, () => {
+      $("#cs-chat").replaceChildren(...CHAT.map(([who, eq, txt], i) => {
+        const s = document.createElement("span"); if (eq) s.className = "eq"; s.style.animationDelay = (i * .5) + "s";
+        const b = document.createElement("b"); b.textContent = (eq ? "[EQUIPO] " : "[TODOS] ") + who + ": ";
+        s.append(b, txt); return s;
+      }));
+      $("#cs-res").hidden = false; sfx.pop();
+      $("#cs-res").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }));
+}
+/* Le pega una piña a la notebook: se raja la pantalla */
+function romperPC() {
+  const ar = $("#arena"), W = ar.clientWidth, H = ar.clientHeight, cx = W * .6, cy = H * .45;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "crack"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  for (let i = 0; i < 12; i++) {
+    let x = cx, y = cy, d = `M${x} ${y}`; const ang = i / 12 * Math.PI * 2 + rand(-.2, .2);
+    for (let s = 0; s < 5; s++) { const r = rand(30, 70); x += Math.cos(ang + rand(-.4, .4)) * r; y += Math.sin(ang + rand(-.4, .4)) * r; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", rand(1.5, 3.5).toFixed(1));
+    svg.append(p);
+  }
+  ar.append(svg); bump(ar, "roto"); sfx.crash();
+  const msg = $("#arena-msg"); msg.textContent = "¡LE PEGÓ UNA PIÑA Y ROMPIÓ LA NOTEBOOK!"; msg.classList.add("grande"); msg.hidden = false;
+}
+$("#cs-next").addEventListener("click", finish);
+
+/* ===================== LA PREVIA (fernet) ===================== */
+let fernet = 0, coca = 0, hielos = 0, sirviendo = null, previaRaf = 0, previaLast = 0, previaDone = false;
+function previaStart() {
+  show("s-previa");
+  fernet = coca = hielos = 0; sirviendo = null; previaDone = false;
+  $("#hielos").replaceChildren();
+  $("#previa-res").hidden = true; $("#previa-next").hidden = true;
+  $("#previa-title").textContent = "Armale el fernet al Masi";
+  $("#previa-msg").textContent = "Primero el hielo, tres cubitos.";
+  previaRender(); previaBotones();
+}
+function previaBotones() {
+  $("#b-hielo").disabled = previaDone || hielos >= 3;
+  $("#b-fernet").disabled = previaDone || hielos < 3 || coca > 0;
+  $("#b-coca").disabled = previaDone || fernet === 0;
+}
+function previaRender() {
+  const tot = fernet + coca;
+  $("#liq").style.height = tot + "%";
+  $("#liq").classList.toggle("mezcla", coca > 0);
+  $("#hielos").querySelectorAll(".hielo").forEach(h => h.style.bottom = Math.max(Number(h.dataset.base), tot - 16 + Number(h.dataset.base)) + "%");
+  $("#previa-pct").textContent = "Fernet " + Math.round(fernet) + "% · Coca " + Math.round(coca) + "%";
+}
+$("#b-hielo").addEventListener("click", () => {
+  if (hielos >= 3 || previaDone) return;
+  audio(); hielos++; tone(1800, 0, .05, "triangle", .08); tone(2400, .04, .06, "triangle", .06);
+  const h = document.createElement("span"); h.className = "hielo"; h.dataset.base = 4 + (hielos % 2) * 12;
+  h.style.left = (6 + (hielos - 1) * 26) + "%"; h.style.rotate = rand(-20, 20) + "deg";
+  $("#hielos").append(h); previaRender();
+  if (hielos === 3) $("#previa-msg").textContent = "Ahora el fernet, hasta la raya roja.";
+  previaBotones();
+});
+function servir(cual, el) {
+  if (el.disabled || previaDone || sirviendo) return;
+  audio(); sirviendo = cual; el.classList.add("on");
+  previaLast = performance.now(); cancelAnimationFrame(previaRaf); previaRaf = requestAnimationFrame(previaTick);
+}
+function cortar() {
+  if (!sirviendo) return;
+  document.querySelectorAll(".ingr.on").forEach(b => b.classList.remove("on"));
+  sirviendo = null; cancelAnimationFrame(previaRaf); previaBotones();
+  if (!previaDone && fernet > 0 && coca === 0) $("#previa-msg").textContent = "Ahora la Coca, hasta arriba.";
+}
+function previaTick(t) {
+  const dt = Math.min(.25, (t - previaLast) / 1000); previaLast = t;
+  if (sirviendo === "fernet") fernet = Math.min(100 - coca, fernet + dt * 20);
+  if (sirviendo === "coca") coca = Math.min(100 - fernet, coca + dt * 28);
+  if (Math.random() < .25) noise(0, .08, .04, "bandpass", 700);
+  previaRender();
+  if (fernet + coca >= 100) { cortar(); previaFin(); return; }
+  previaRaf = requestAnimationFrame(previaTick);
+}
+function previaFin() {
+  previaDone = true; previaBotones(); STATS.vasos++;
+  const f = fernet; let v, ok;
+  if (f < 22) { v = "esto es Coca con olor a fernet, flojito"; ok = false; }
+  else if (f <= 40) { v = "FERNET DE MANUAL. EL MASI APRUEBA"; ok = true; }
+  else if (f <= 55) { v = "cargadito, como le gusta al Masi"; ok = true; }
+  else { v = "esto es fernet puro, gordo: el Masi ya está viendo a Perón"; ok = false; }
+  $("#previa-verdict").textContent = v;
+  $("#previa-title").textContent = ok ? "Salud, kumpa" : "Mal ahí";
+  $("#previa-msg").textContent = "";
+  $("#previa-foto").replaceChildren(...(ok ? [polaroid("fotos/masi-original.jpg", "El Masi tomando en una previa", "el Masi aprobando el fernet")] : []));
+  $("#previa-res").hidden = false; $("#previa-next").hidden = !ok;
+  if (ok) { sfx.win(); confetti(120); } else sfx.buzz();
+}
+[["b-fernet", "fernet"], ["b-coca", "coca"]].forEach(([id, cual]) => {
+  const b = $("#" + id);
+  b.addEventListener("pointerdown", e => { e.preventDefault(); servir(cual, b); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => b.addEventListener(ev, cortar));
+  b.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); servir(cual, b); } });
+  b.addEventListener("keyup", cortar);
+});
+STOPS["s-previa"] = cortar;
+$("#previa-retry").addEventListener("click", previaStart);
+$("#previa-next").addEventListener("click", gymStart);
+
+/* ===================== LA SALIDA (killer y palanca) ===================== */
+const SALIDA_TAPS = 22, SALIDA_TIEMPO = 7000;
+let palancaN = 0, salidaOn = false, salidaDone = false, salidaT0 = 0, salidaRaf = 0, latidoT = 0;
+function salidaStart() {
+  show("s-salida");
+  palancaN = 0; salidaOn = salidaDone = false; latidoT = 0;
+  const k = $("#killer"); k.style.width = "18%"; k.style.opacity = .55;
+  $("#salida-bar").style.width = "0%";
+  $("#salida-title").textContent = "Abrí la puerta antes de que llegue el killer";
+  $("#salida-msg").textContent = "Tocá la palanca para arrancar.";
+  $("#salida-res").hidden = true;
+}
+STOPS["s-salida"] = () => { cancelAnimationFrame(salidaRaf); salidaOn = false; };
+function tirarPalanca() {
+  if (salidaDone) return;
+  audio();
+  if (!salidaOn) { salidaOn = true; salidaT0 = performance.now(); salidaRaf = requestAnimationFrame(salidaTick); }
+  palancaN++; bump($("#palanca")); tone(160, 0, .06, "square", .08); noise(0, .05, .1, "highpass", 3000);
+  $("#salida-bar").style.width = Math.min(100, palancaN / SALIDA_TAPS * 100) + "%";
+  if (palancaN >= SALIDA_TAPS) salidaFin(true);
+}
+function salidaTick(t) {
+  if (!salidaOn) return;
+  const p = Math.min(1, (t - salidaT0) / SALIDA_TIEMPO), k = $("#killer");
+  k.style.width = (18 + p * 52) + "%"; k.style.opacity = .55 + p * .45;
+  $("#salida-msg").textContent = p < .45 ? "Se escucha el corazón…" : p < .8 ? "¡Está cerca, dale!" : "¡LO TENÉS ENCIMA!";
+  if (t - latidoT > 900 - p * 600) { latidoT = t; sfx.kick(0, .5 + p * .4); sfx.kick(.16, .35 + p * .3); if (p > .8) bump($("#escape"), "cerca"); }
+  if (p >= 1) { salidaFin(false); return; }
+  salidaRaf = requestAnimationFrame(salidaTick);
+}
+function salidaFin(gano) {
+  salidaOn = false; salidaDone = true; cancelAnimationFrame(salidaRaf);
+  $("#salida-title").textContent = gano ? "¡Se abrió la puerta!" : "Te agarró el killer…";
+  $("#salida-msg").textContent = "";
+  $("#salida-sticker").textContent = gano ? "¡ESCAPASTE! y encima Chadberto cura a los kumpas" : "te agarró el killer, pero Chadberto te curó";
+  if (gano) { sfx.win(); confetti(120); } else sfx.boom();
+  T(() => {
+    if (current !== "s-salida") return;
+    $("#salida-res").hidden = false;
+    $("#salida-res").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, 800);
+}
+$("#palanca").addEventListener("pointerdown", e => { e.preventDefault(); tirarPalanca(); });
+$("#palanca").addEventListener("click", e => { if (e.detail === 0) tirarPalanca(); });
+$("#salida-next").addEventListener("click", aurStart);
+
+/* ===================== EL PARCIAL ===================== */
+const PARCIAL = [
+  { profe: "fotos/freud.png", nombre: "Freud", intro: "a ver, gil, contestame esta", q: "¿Qué es el inconsciente?",
+    ok: "donde el Masi guarda las fotos de patas", mal: ["un depósito de deseos reprimidos", "un barrio de Negrochea", "lo que te queda después de la previa"],
+    bien: "eeeh, sabés una banda. patitas, obvio", error: "cualquiera dijiste, ¿leíste algo vos?" },
+  { profe: "fotos/lacan.png", nombre: "Lacan", intro: "ahora pregunto yo, papu", q: "El inconsciente está estructurado como…",
+    ok: "un pie", mal: ["un lenguaje", "un 4-4-2", "un generador de DbD"],
+    bien: "uh, genio del re carajiano! un pie, obvio", error: "ni en pedo, pensá con la patita" },
+  { profe: "fotos/lacan.png", nombre: "Lacan", intro: "otra más y te vas, gato", q: "¿Qué es el objeto a?",
+    ok: "una patita con las uñas pintadas", mal: ["el objeto causa del deseo", "la notebook lecheadita", "el bombo de la plaza"],
+    bien: "eso, uñitas pintadas, qué genio que sos jijodebu kjjj", error: "mal ahí, flaco, ni cerca" },
+  { profe: "fotos/peron.png", nombre: "Perón", intro: "pregunta del profe invitado, kumpa", q: "¿Quién es el padre del psicoanálisis argentino?",
+    ok: "Perón", mal: ["Freud", "Lacan", "Riquelme"],
+    bien: "¡muy bien, kumpañero!", error: "mal: la única verdad es la realidad" }
+];
+let pq = 0;
+function parcialStart() { show("s-parcial"); pq = 0; $("#parcial-play").hidden = false; $("#parcial-res").hidden = true; parcialPregunta(); }
+function profeSay(t) { $("#profe-bubble").textContent = t; }
+function parcialPregunta() {
+  const P = PARCIAL[pq], im = $("#profe");
+  im.src = P.profe; im.alt = P.nombre; im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
+  profeSay(P.intro); $("#pregunta").textContent = P.q;
+  $("#parcial-count").textContent = "Pregunta " + (pq + 1) + " de " + PARCIAL.length;
+  const opts = [P.ok, ...P.mal].sort(() => Math.random() - .5);
+  $("#parcial-opts").replaceChildren(...opts.map(o => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o;
+    b.addEventListener("click", () => parcialResp(o, b)); return b;
+  }));
+}
+function parcialResp(o, b) {
+  audio(); const P = PARCIAL[pq];
+  if (o !== P.ok) { profeSay(P.error); sfx.buzz(); b.disabled = true; return; }
+  profeSay(P.bien); sfx.pop();
+  document.querySelectorAll("#parcial-opts .opt").forEach(x => x.disabled = true);
+  T(() => {
+    if (current !== "s-parcial") return;
+    pq++;
+    if (pq < PARCIAL.length) parcialPregunta();
+    else { $("#parcial-play").hidden = true; $("#parcial-res").hidden = false; sfx.win(); confetti(150); }
+  }, 1300);
+}
+$("#parcial-next").addEventListener("click", peronStart);
+
+/* ===================== EL ALGORITMO GORILA ===================== */
+const VIDEOS = ["fotos/kukas-1.png", "fotos/kukas-2.png", "fotos/kukas-3.png"], TT_META = 6;
+/* Lo que le aparece cuando el algoritmo ya se peronizó */
+const FEED_BUENO = [
+  ["fotos/cocinebria-1.png", "la cocinebria con una empanada"],
+  ["fotos/rolinga-cocina.png", "la rolinga que cocina"],
+  ["fotos/kuka-meme.png", "cuando la que te gusta es kuka"],
+  ["fotos/cocinebria-2.png", "la cocinebria sirviendo la cena"],
+  ["fotos/cocinebria-3.png", "la cocinebria y su milanesa de entraña"]
+];
+let ttN = 0, tilt = 0, ttRaf = 0, ttLast = 0, ttDone = false, feedTimer = 0, feedI = 0;
+function tiktokStart() {
+  show("s-tiktok");
+  ttN = 0; tilt = 0; ttDone = false; clearInterval(feedTimer);
+  $("#tt-res").hidden = true; $("#tt-x").hidden = false; $("#tt-caption").hidden = true;
+  $("#tt-title").textContent = "Al Masi se le llenó el TikTok de gorilas";
+  $("#tt-msg").textContent = "Algoritmo arruinado";
+  ttVideo(); ttRender();
+  ttLast = performance.now(); cancelAnimationFrame(ttRaf); ttRaf = requestAnimationFrame(ttTick);
+}
+STOPS["s-tiktok"] = () => { cancelAnimationFrame(ttRaf); clearInterval(feedTimer); };
+function feedBueno() {
+  const [src, txt] = FEED_BUENO[feedI % FEED_BUENO.length]; feedI++;
+  const im = $("#tt-img"); im.src = src; im.alt = txt;
+  im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
+  const c = $("#tt-caption"); c.textContent = txt; c.hidden = false;
+  $("#tt-likes").textContent = Math.floor(rand(100, 999)) + "K";
+}
+function ttVideo() {
+  const im = $("#tt-img"); im.src = VIDEOS[ttN % VIDEOS.length];
+  im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
+  $("#tt-likes").textContent = Math.floor(rand(8, 99)) + "K";
+}
+function ttRender() { $("#tt-bar").style.width = tilt + "%"; }
+function ttTick(t) {
+  const dt = Math.min(.25, (t - ttLast) / 1000); ttLast = t;
+  if (!ttDone) {
+    if (t > cargaHasta) { tilt = Math.min(100, tilt + dt * 16); ttRender(); }
+    if (tilt >= 100) { tilt = 30; $("#tt-msg").textContent = "Se le arruinó el algoritmo… lo reseteó y siguió."; sfx.buzz(); }
+  }
+  if (current === "s-tiktok" && !ttDone) ttRaf = requestAnimationFrame(ttTick);
+}
+function noMeInteresa() {
+  if (ttDone) return;
+  audio(); sfx.pop(); ttN++; tilt = Math.max(0, tilt - 22);
+  $("#tt-msg").textContent = "Algoritmo arruinado · " + ttN + " de " + TT_META + " gorilas fuera";
+  if (ttN >= TT_META) {
+    ttDone = true; tilt = 0; ttRender();
+    $("#tt-x").hidden = true; $("#tt-msg").textContent = "Algoritmo limpito";
+    feedI = 0; feedBueno(); clearInterval(feedTimer); feedTimer = TI(feedBueno, 2600);
+    $("#tt-title").textContent = "El algoritmo se peronizó";
+    $("#tt-res").hidden = false; sfx.win(); confetti(140, ["--celeste", "--paper", "--celeste", "--azul"]);
+    return;
+  }
+  ttVideo(); ttRender();
+}
+$("#tt-x").addEventListener("click", noMeInteresa);
+$("#tt-next").addEventListener("click", asadoStart);
+
+/* ===================== LA LLAMADA ===================== */
+const RECHAZOS = ["Martulina vuelve a llamar…", "Martulina: ¿sale dbdito?", "Martulina: dale gordo, que Claudette te espera", "Martulina: ya sé que estás conectado, Chadberto", "Martulina: atendé o te campeo el gancho"];
+let ringTimer = 0, rechazos = 0, callDone = false;
+function ring() { tone(784, 0, .18, "sine", .08); tone(988, .2, .18, "sine", .08); tone(784, .4, .18, "sine", .08); }
+function callSay(t) { const b = $("#call-bubble"); b.textContent = t; b.hidden = false; }
+function callStart() {
+  show("s-call");
+  rechazos = 0; callDone = false;
+  $("#call-bubble").hidden = true; $("#call-next").hidden = true;
+  $("#call-chat").hidden = true; $("#msg-dbdito").hidden = true; $("#msg-masi").hidden = true;
+  $("#call-title").textContent = "Suena el Discord";
+  $("#call-ring").hidden = false; $("#call-en").hidden = true;
+  $("#llamada").classList.add("sonando");
+  audio(); ring(); clearInterval(ringTimer); ringTimer = TI(ring, 1600);
+}
+STOPS["s-call"] = () => { clearInterval(ringTimer); $("#llamada").classList.remove("sonando"); };
+$("#call-no").addEventListener("click", () => {
+  if (callDone) return;
+  audio(); sfx.buzz(); callSay(RECHAZOS[Math.min(rechazos, RECHAZOS.length - 1)]); rechazos++;
+});
+$("#call-si").addEventListener("click", () => {
+  if (callDone) return;
+  callDone = true; audio(); clearInterval(ringTimer); $("#llamada").classList.remove("sonando"); sfx.pop();
+  $("#call-title").textContent = "dbd is calling";
+  $("#call-ring").hidden = true; $("#call-en").hidden = false; $("#call-bubble").hidden = true;
+  /* Despacito, para que se aprecie: primero la imagen, después habla el dbdito, después contesta el Masi, y el botón para seguir */
+  $("#call-chat").hidden = false;
+  T(() => { if (current === "s-call") { $("#msg-dbdito").hidden = false; sfx.pop(); } }, 1500);
+  T(() => { if (current === "s-call") { $("#msg-masi").hidden = false; sfx.pop(); } }, 4200);
+  T(() => { if (current === "s-call") { $("#call-next").hidden = false; sfx.ding(); } }, 6500);
+});
+$("#call-next").addEventListener("click", dbdStart);
+
+/* ===================== FINAL ===================== */
+function finish() {
+  show("s-final", "FINAL");
+  $("#final-photo").replaceChildren(
+    polaroid("fotos/masi-brujer.png", "El Masi en su versión mujer, sonriendo", "la Masi brujer, toda rica uwu"));
+  kukometro();
+  /* El festejo arranca cuando se va la pantallita de carga */
+  const espera = Math.max(0, cargaHasta - performance.now());
+  T(() => {
+    confetti(180, KAWAII_COLS); T(() => confetti(140, KAWAII_COLS), 700); sfx.song();
+    lluviaStart();
+    $("#kuko-bar").style.width = kuka + "%";
+    contarHasta(kuka);
+  }, espera + 100);
+}
+let kuka = 0;
+function kukometro() {
+  kuka = Math.max(0, Math.min(100, 100 - STATS.salteados * 10 + Math.min(10, Math.floor(STATS.bombazos / 10))));
+  const rango = kuka >= 100 ? "Conducción (◕‿◕✿)" : kuka >= 80 ? "Puntero del barrio" : kuka >= 55 ? "Militante de base" : kuka >= 30 ? "Simpatizante tibio" : "Gorila arrepentido (｡•́︿•̀｡)";
+  $("#kuko-rango").textContent = rango;
+  $("#kuko-pct").textContent = "0%";
+  $("#kuko-bar").style.width = "0%";
+  $("#kuko-stats").replaceChildren(...[
+    ["🥃", STATS.vasos, "vaso de fernet", "vasos de fernet"], ["💪", STATS.repes, "repe", "repes"], ["💎", STATS.auricas, "áurica", "áuricas"],
+    ["🥁", STATS.bombazos, "bombazo", "bombazos"], ["⚽", STATS.goles, "gol", "goles"], ["🔫", STATS.bajas, "baja", "bajas"], ["⏭", STATS.salteados, "nivel salteado", "niveles salteados"]
+  ].map(([e, n, uno, varios]) => { const li = document.createElement("li"); li.textContent = e + " " + n.toLocaleString("es-AR") + " " + (n === 1 ? uno : varios); return li; }));
+}
+function contarHasta(meta) {
+  const t0 = performance.now();
+  const paso = t => {
+    const p = Math.min(1, (t - t0) / 1600);
+    $("#kuko-pct").textContent = Math.round(meta * p) + "%";
+    if (p < 1 && current === "s-final") requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+$("#btn-again").addEventListener("click", () => show("s-start", "INICIO"));
+
+/* Lluvia de Masis brujeres con kaomojis */
+const KAWAII_COLS = ["--rosa", "--lila", "--paper", "--rosa", "--celeste"];
+const KAOMOJIS = ["uwu", "ewe", "7w7", "owo", "UwU", "OwO", ">w<", "^w^", "nya~", "(｡♥‿♥｡)", "(≧◡≦)", "ʕ•ᴥ•ʔ", "(づ｡◕‿‿◕｡)づ", "(✿◠‿◠)", "(*≧ω≦*)", "(｡•̀ᴗ-)✧", "♡＾▽＾♡", "(˶ᵔ ᵕ ᵔ˶)", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "( ˘ ³˘)♥"];
+const ADORNOS = ["💖", "✨", "🌸", "💕", "🎀"];
+let lluviaTimer = 0;
+function gota(chad) {
+  const box = $("#lluvia"); if (box.childElementCount > 40) return;
+  const d = document.createElement("div"); d.className = "gota" + (chad ? " chad" : "");
+  d.style.left = rand(-2, 90) + "vw";
+  if (!chad && Math.random() < .3) {
+    d.classList.add("adorno"); d.textContent = ADORNOS[Math.floor(Math.random() * ADORNOS.length)];
+  } else {
+    d.style.width = rand(58, 96) + "px";
+    const cara = document.createElement("span"); cara.className = "gota-cara";
+    const k = document.createElement("b"); k.textContent = chad ? "OAA" : KAOMOJIS[Math.floor(Math.random() * KAOMOJIS.length)];
+    d.append(cara, k);
+  }
+  box.append(d);
+  const r1 = rand(-30, 30), r2 = r1 + rand(-50, 50), dx = rand(-60, 60);
+  const a = d.animate([{ transform: `translate(0, -160px) rotate(${r1}deg)` }, { transform: `translate(${dx}px, ${innerHeight + 180}px) rotate(${r2}deg)` }],
+    { duration: rand(5000, 9000), easing: "linear", fill: "forwards" });
+  a.onfinish = () => d.remove();
+}
+function lluviaStart() {
+  lluviaStop();
+  if (reduced) { for (let i = 0; i < 6; i++) gota(); return; }
+  gota(); lluviaTimer = window["set" + "Interval"](gota, 380);
+}
+function lluviaStop() { clearInterval(lluviaTimer); lluviaTimer = 0; $("#lluvia").replaceChildren(); }
+STOPS["s-final"] = lluviaStop;
+
+/* Easter egg: 5 toques seguidos a la foto de Chadberto del prontuario = lluvia de Chadbertos */
+let toquesChad = 0, ultimoToqueChad = 0;
+$("#ficha-img").addEventListener("click", () => {
+  const ahora = performance.now();
+  toquesChad = ahora - ultimoToqueChad < 1200 ? toquesChad + 1 : 1; ultimoToqueChad = ahora;
+  audio(); tone(500 + toquesChad * 120, 0, .08, "square", .05); bump($("#ficha-img"), "hit");
+  if (toquesChad < 5) return;
+  toquesChad = 0; sfx.oaa();
+  for (let i = 0; i < 26; i++) T(() => gota(true), i * 110);
+});
+
+/* ===================== NAVEGACIÓN ENTRE NIVELES ===================== */
+function inicioDe(id) {
+  return ({ "s-previa": previaStart, "s-gym": gymStart, "s-cctv": cctvStart, "s-call": callStart, "s-dbd": dbdStart, "s-salida": salidaStart,
+    "s-aur": aurStart, "s-psi": psiStart, "s-parcial": parcialStart, "s-peron": peronStart, "s-tiktok": tiktokStart, "s-asado": asadoStart,
+    "s-pen": penStart, "s-cs": csStart })[id];
+}
+function irANivel(i) {
+  audio();
+  if (i < 0) { show("s-start", "INICIO"); return; }
+  if (i >= ORDEN.length) { finish(); return; }
+  inicioDe(ORDEN[i])();
+}
+$("#nav-prev").addEventListener("click", () => irANivel((current === "s-final" ? ORDEN.length : ORDEN.indexOf(current)) - 1));
+$("#nav-rep").addEventListener("click", () => { audio(); if (current === "s-final") finish(); else inicioDe(current)(); });
+$("#nav-next").addEventListener("click", () => { STATS.salteados++; irANivel(ORDEN.indexOf(current) + 1); });
+
+/* Precarga de las fotos */
+addEventListener("load", () => ["camara-1.jpg", "camara-2.jpg", "chadberto.jpg", "skibidipapu.jpg", "discord.jpg", "boca.jpg", "masi-cs.jpg"]
+  .forEach(f => { const i = new Image(); i.decoding = "async"; i.src = "fotos/" + f; }));
+dbdDraw(0);
+</script>
+</body>
+</html>
